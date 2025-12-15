@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/common/enums.json",
+  "title": "CommonEnums",
+  "description": "Shared enumerations for MobileCP payloads.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "PAUSED", "ARCHIVED"]
+    },
+    "ad_format": {
+      "type": "string",
+      "enum": ["BANNER", "INTERSTITIAL", "REWARDED", "NATIVE", "APP_OPEN"]
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["IOS", "ANDROID"]
+    },
+    "privacy_framework": {
+      "type": "string",
+      "enum": ["ATT", "PRIVACY_SANDBOX", "SKADNETWORK"]
+    }
+  },
+  "additionalProperties": false
+}

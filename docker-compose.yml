@@ -1,0 +1,36 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: mobilecp
+      POSTGRES_USER: mobilecp
+      POSTGRES_PASSWORD: mobilecp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  server:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://mobilecp:mobilecp@db:5432/mobilecp
+      MOBILECP_STORE: postgres
+      PORT: 3000
+      HOST: 0.0.0.0
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    command: >
+      sh -c "
+        npm install &&
+        npm run db:migrate &&
+        npm run db:seed &&
+        npm run build &&
+        node dist/http-server.js
+      "
+
+volumes:
+  pgdata:

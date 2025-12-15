@@ -1,0 +1,36 @@
+{
+  "description": "Create a floor price rule for US traffic",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "2",
+    "method": "pricing/create_rule",
+    "params": {
+      "name": "US Premium Floor",
+      "placement_ids": ["pl_abc123", "pl_def456"],
+      "floor": 5.0,
+      "priority": 10,
+      "targeting": {
+        "countries": ["US"],
+        "networks": ["meta", "vungle", "inmobi"]
+      }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "2",
+    "result": {
+      "id": "rule_xyz789",
+      "name": "US Premium Floor",
+      "placement_ids": ["pl_abc123", "pl_def456"],
+      "floor": 5.0,
+      "priority": 10,
+      "targeting": {
+        "countries": ["US"],
+        "networks": ["meta", "vungle", "inmobi"]
+      },
+      "status": "ACTIVE",
+      "created_at": "2025-11-28T10:00:00Z",
+      "updated_at": "2025-11-28T10:00:00Z"
+    }
+  }
+}

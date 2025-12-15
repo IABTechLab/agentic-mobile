@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/targeting/targeting.json",
+  "title": "Targeting",
+  "description": "Targeting dimensions for placements, pricing rules, and experiments.",
+  "type": "object",
+  "properties": {
+    "countries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "description": "ISO 3166-1 alpha-3 country codes"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["IOS", "ANDROID"]
+      }
+    },
+    "device_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["PHONE", "TABLET", "TV"]
+      }
+    },
+    "os_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Allowed OS version prefixes (e.g., 17.0, 14.8)"
+    },
+    "audience_segments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Provider-specific audience segment IDs"
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Placement IDs included in this targeting set"
+    }
+  },
+  "additionalProperties": false
+}

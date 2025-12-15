@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/reporting/summary.json",
+  "title": "Summary",
+  "description": "Aggregate performance metrics for a time period",
+  "type": "object",
+  "required": ["period", "requests", "impressions", "revenue", "fill_rate", "ecpm"],
+  "properties": {
+    "period": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Period start (ISO 8601)"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Period end (ISO 8601)"
+        }
+      }
+    },
+    "requests": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total ad requests"
+    },
+    "impressions": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total impressions delivered"
+    },
+    "revenue": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total revenue in USD"
+    },
+    "fill_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Fill rate (impressions / requests)"
+    },
+    "ecpm": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Effective CPM in USD"
+    }
+  }
+}

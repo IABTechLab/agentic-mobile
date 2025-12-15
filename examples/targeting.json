@@ -1,0 +1,8 @@
+{
+  "countries": ["USA", "CAN"],
+  "platforms": ["IOS"],
+  "device_types": ["PHONE"],
+  "os_versions": ["17.0", "16.4"],
+  "audience_segments": ["seg_payers_high_value", "seg_sports_fans"],
+  "placements": ["pl_abc123", "pl_def456"]
+}

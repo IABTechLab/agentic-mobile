@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/pricing/deal.json",
+  "title": "Deal",
+  "description": "A private marketplace deal with specific buyers",
+  "type": "object",
+  "required": ["id", "name", "floor", "buyers", "status", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier",
+      "examples": ["deal_abc123"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable deal name",
+      "examples": ["Q1 Premium Package"]
+    },
+    "floor": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Floor price in USD CPM",
+      "examples": [10.0]
+    },
+    "buyers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Allowed bidder seat IDs",
+      "examples": [["seat_123", "seat_456"]]
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Deal start date (ISO 8601)"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Deal end date (ISO 8601)"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "PAUSED"],
+      "description": "Current status"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

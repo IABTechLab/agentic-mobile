@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/inventory/placement.json",
+  "title": "Placement",
+  "description": "An ad placement within a mobile app",
+  "type": "object",
+  "required": ["id", "app_id", "name", "format", "floor", "status", "networks", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier",
+      "examples": ["plc_abc123"]
+    },
+    "app_id": {
+      "type": "string",
+      "description": "Parent application ID",
+      "examples": ["app_xyz789"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable placement name",
+      "examples": ["rewarded_main", "banner_home"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["BANNER", "INTERSTITIAL", "REWARDED", "NATIVE", "APP_OPEN"],
+      "description": "Ad format type"
+    },
+    "floor": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Floor price in USD CPM"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "PAUSED", "ARCHIVED"],
+      "description": "Current status"
+    },
+    "networks": {
+      "type": "array",
+      "items": { "$ref": "network-config.json" }
+    },
+    "refresh_interval": {
+      "type": "integer",
+      "minimum": 5,
+      "description": "Refresh interval in seconds"
+    },
+    "privacy": {
+      "type": "object",
+      "description": "Placement-level privacy constraints",
+      "properties": {
+        "att_required": { "type": "boolean" },
+        "privacy_sandbox_topics": { "type": "array", "items": { "type": "string" } },
+        "skadnetwork_conversion_value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp (ISO 8601)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp (ISO 8601)"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/a2a/agent-card.json",
+  "title": "AgentCard",
+  "description": "A2A Agent Card for capability discovery",
+  "type": "object",
+  "required": ["name", "version", "url", "protocols", "skills"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable agent name",
+      "examples": ["MobileCP Server"]
+    },
+    "version": {
+      "type": "string",
+      "description": "Agent version (semver)",
+      "pattern": "^\\d+\\.\\d+\\.\\d+",
+      "examples": ["1.0.0"]
+    },
+    "description": {
+      "type": "string",
+      "description": "Agent description",
+      "examples": ["Mobile in-app advertising management"]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Agent base URL"
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["mcp", "a2a", "rest"]
+      },
+      "minItems": 1,
+      "description": "Supported protocols"
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "streaming": {
+          "type": "boolean",
+          "description": "Supports SSE streaming"
+        },
+        "pushNotifications": {
+          "type": "boolean",
+          "description": "Supports webhook push notifications"
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Skill"
+      },
+      "description": "Available agent skills"
+    },
+    "authentication": {
+      "type": "object",
+      "properties": {
+        "schemes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["bearer", "apiKey", "oauth2", "none"]
+          },
+          "description": "Supported authentication schemes"
+        },
+        "oauth2": {
+          "type": "object",
+          "properties": {
+            "authorizationUrl": { "type": "string", "format": "uri" },
+            "tokenUrl": { "type": "string", "format": "uri" },
+            "scopes": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Skill": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique skill identifier (protocol/method)",
+          "examples": ["inventory/list_apps", "pricing/create_experiment"]
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable skill name",
+          "examples": ["List Apps", "Create Experiment"]
+        },
+        "description": {
+          "type": "string",
+          "description": "What the skill does"
+        },
+        "inputSchema": {
+          "type": "object",
+          "description": "JSON Schema for skill input"
+        },
+        "outputSchema": {
+          "type": "object",
+          "description": "JSON Schema for skill output"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Example inputs"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Skill categories"
+        }
+      }
+    }
+  }
+}

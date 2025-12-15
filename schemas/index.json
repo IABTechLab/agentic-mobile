@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MobileCP Schema Index",
+  "description": "Registry of published MobileCP schemas by version and area.",
+  "default_version": "v1",
+  "versions": {
+    "v1": {
+      "inventory": [
+        "schemas/v1/inventory/app.json",
+        "schemas/v1/inventory/placement.json",
+        "schemas/v1/inventory/network-config.json"
+      ],
+      "pricing": [
+        "schemas/v1/pricing/rule.json",
+        "schemas/v1/pricing/deal.json",
+        "schemas/v1/pricing/blocklist.json",
+        "schemas/v1/pricing/experiment.json"
+      ],
+      "reporting": [
+        "schemas/v1/reporting/summary.json",
+        "schemas/v1/reporting/breakdown.json"
+      ],
+      "a2a": [
+        "schemas/v1/a2a/agent-card.json",
+        "schemas/v1/a2a/task.json"
+      ],
+      "creative": [
+        "schemas/v1/creative/asset.json"
+      ],
+      "targeting": [
+        "schemas/v1/targeting/targeting.json"
+      ],
+      "measurement": [
+        "schemas/v1/measurement/metrics.json"
+      ],
+      "common": [
+        "schemas/v1/common/enums.json"
+      ]
+    }
+  }
+}

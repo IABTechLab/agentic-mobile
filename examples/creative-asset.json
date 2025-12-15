@@ -1,0 +1,26 @@
+{
+  "id": "cr_abc123",
+  "name": "Rewarded Intro Video",
+  "format": "REWARDED",
+  "platform": "IOS",
+  "source": {
+    "type": "CDN",
+    "uri": "https://cdn.example.com/creatives/cr_abc123.mp4"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "localizations": [
+    { "locale": "en-US", "uri": "https://cdn.example.com/creatives/cr_abc123_en.mp4" },
+    { "locale": "es-ES", "uri": "https://cdn.example.com/creatives/cr_abc123_es.mp4" }
+  ],
+  "privacy": {
+    "att_required": true,
+    "privacy_sandbox_topics": ["sports", "fitness"],
+    "skadnetwork_conversion_value": 12
+  },
+  "status": "ACTIVE",
+  "created_at": "2025-01-01T12:00:00Z",
+  "updated_at": "2025-01-15T09:30:00Z"
+}

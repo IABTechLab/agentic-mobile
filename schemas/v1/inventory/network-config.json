@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/inventory/network-config.json",
+  "title": "NetworkConfig",
+  "description": "Ad network configuration for an app",
+  "type": "object",
+  "required": ["adapter", "enabled"],
+  "properties": {
+    "adapter": {
+      "type": "string",
+      "description": "Network adapter identifier",
+      "examples": ["meta", "vungle", "inmobi"]
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Whether this network is enabled"
+    },
+    "network_app_id": {
+      "type": "string",
+      "description": "External app ID in the network's system"
+    },
+    "network_placement_id": {
+      "type": "string",
+      "description": "External placement ID in the network's system"
+    }
+  }
+}
