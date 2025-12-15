@@ -152,13 +152,19 @@ curl https://your-server.com/.well-known/agent.json
 ### Client Installation
 
 ```bash
-// npm install @mobilecp/client // doesnt work yet
+# Clone the repository and build the client
+cd client && npm install && npm run build
+
+# Or link for local development
+cd client && npm install && npm run build && npm link
 ```
 
 ### Example: List Apps
 
 ```typescript
+// If using npm link or local path
 import { MobileCPClient } from '@mobilecp/client';
+// Or use relative import: import { MobileCPClient } from './path/to/client/dist/index.js';
 
 const client = new MobileCPClient({
   baseUrl: 'http://localhost:3000',
@@ -260,11 +266,10 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 
 ### Working Group
 
-MobileCP is developed by the Mobile Context Protocol Working Group. To participate:
+MobileCP is developed by the Mobile Context Protocol Working Group under IAB Tech Lab. To participate:
 
-1. Join the mailing list: mobilecp-wg@iabtechlab.com
-2. Attend weekly calls (Thursdays 10am PT)
-3. Review and comment on open PRs
+1. Open an issue or pull request on this repository
+2. Join the discussion in GitHub Discussions (coming soon)
 
 ## License
 
