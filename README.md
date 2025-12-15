@@ -152,7 +152,7 @@ curl https://your-server.com/.well-known/agent.json
 ### Client Installation
 
 ```bash
-npm install @mobilecp/client
+// npm install @mobilecp/client // doesnt work yet
 ```
 
 ### Example: List Apps
