@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/a2a/task.json",
+  "title": "Task",
+  "description": "A2A Task object representing a unit of work",
+  "type": "object",
+  "required": ["id", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique task identifier",
+      "examples": ["task_abc123"]
+    },
+    "contextId": {
+      "type": "string",
+      "description": "Groups related tasks",
+      "examples": ["ctx_xyz789"]
+    },
+    "status": {
+      "$ref": "#/$defs/TaskStatus"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Artifact"
+      },
+      "description": "Task output artifacts"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Message"
+      },
+      "description": "Message history"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Custom metadata"
+    }
+  },
+  "$defs": {
+    "TaskStatus": {
+      "type": "object",
+      "required": ["state", "timestamp"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "SUBMITTED",
+            "WORKING",
+            "INPUT_REQUIRED",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED",
+            "REJECTED"
+          ],
+          "description": "Current task state"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "State change timestamp"
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional status message"
+        }
+      }
+    },
+    "Artifact": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["text", "data", "file"],
+          "description": "Artifact type"
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Content MIME type",
+          "examples": ["application/json", "text/plain"]
+        },
+        "text": {
+          "type": "string",
+          "description": "Text content (for type=text)"
+        },
+        "data": {
+          "type": "object",
+          "description": "Structured data (for type=data)"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "File URI (for type=file)"
+        }
+      }
+    },
+    "Message": {
+      "type": "object",
+      "required": ["messageId", "role", "parts"],
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "description": "Unique message identifier"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "agent"],
+          "description": "Message sender role"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "description": "Message content parts"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Part": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["text", "data", "file"],
+          "description": "Part type"
+        },
+        "text": {
+          "type": "string",
+          "description": "Text content"
+        },
+        "mimeType": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "description": "Structured data"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/creative/asset.json",
+  "title": "CreativeAsset",
+  "description": "Metadata for a creative asset eligible for mobile placements.",
+  "type": "object",
+  "required": ["id", "name", "format", "platform", "source", "dimensions", "status", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique creative identifier",
+      "examples": ["cr_abc123"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable label"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["BANNER", "INTERSTITIAL", "REWARDED", "NATIVE", "APP_OPEN"],
+      "description": "Placement format the creative supports"
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["IOS", "ANDROID"],
+      "description": "Target platform"
+    },
+    "source": {
+      "type": "object",
+      "description": "Where the asset is stored",
+      "required": ["type", "uri"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["HOSTED", "CDN", "S3"]
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Location of the asset file"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "localizations": {
+      "type": "array",
+      "description": "Localized copies of the creative",
+      "items": {
+        "type": "object",
+        "required": ["locale", "uri"],
+        "properties": {
+          "locale": {
+            "type": "string",
+            "description": "IETF BCP 47 language tag",
+            "examples": ["en-US", "fr-FR"]
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "description": "Mobile privacy fields for ATT, Privacy Sandbox, and SKAdNetwork",
+      "properties": {
+        "att_required": {
+          "type": "boolean",
+          "description": "Whether ATT consent is required before use"
+        },
+        "privacy_sandbox_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Privacy Sandbox topics applicable to this creative"
+        },
+        "skadnetwork_conversion_value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63,
+          "description": "SKAdNetwork conversion value to attribute for this creative"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "PAUSED", "ARCHIVED"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

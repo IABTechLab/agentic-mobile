@@ -1,0 +1,18 @@
+{
+  "period": {
+    "start": "2025-01-01T00:00:00Z",
+    "end": "2025-01-07T23:59:59Z"
+  },
+  "metrics": {
+    "requests": 1250000,
+    "impressions": 780000,
+    "revenue": 45213.55,
+    "ecpm": 58.0,
+    "fill_rate": 62.4,
+    "arpdau": 1.85,
+    "retention_day_1": 38.5,
+    "retention_day_7": 14.2,
+    "ltv": 6.5
+  },
+  "dimensions": ["app", "placement", "install_source"]
+}

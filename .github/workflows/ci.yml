@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install deps
+        run: npm install
+        working-directory: server
+      - name: Lint
+        run: npm run lint
+        working-directory: server
+      - name: Test
+        run: npm test
+        working-directory: server
+      - name: Validate schemas
+        run: npm run validate:schemas
+        working-directory: server

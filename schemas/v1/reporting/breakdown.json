@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/reporting/breakdown.json",
+  "title": "Breakdown",
+  "description": "Performance metrics broken down by dimension",
+  "type": "object",
+  "required": ["dimension", "period", "rows"],
+  "properties": {
+    "dimension": {
+      "type": "string",
+      "enum": ["app", "placement", "network", "country", "day"],
+      "description": "Breakdown dimension"
+    },
+    "period": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/BreakdownRow"
+      },
+      "description": "Breakdown data rows"
+    }
+  },
+  "$defs": {
+    "BreakdownRow": {
+      "type": "object",
+      "required": ["key", "requests", "impressions", "revenue", "fill_rate", "ecpm"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Dimension value (ID, code, or date)",
+          "examples": ["app_123", "USA", "2025-11-01"]
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label",
+          "examples": ["Example Game", "United States"]
+        },
+        "requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "impressions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revenue": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Revenue in USD"
+        },
+        "fill_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ecpm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "eCPM in USD"
+        }
+      }
+    }
+  }
+}

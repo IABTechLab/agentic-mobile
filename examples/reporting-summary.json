@@ -1,0 +1,28 @@
+{
+  "description": "Get performance summary for the last 7 days",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "5",
+    "method": "reporting/summary",
+    "params": {
+      "start": "2025-11-21T00:00:00Z",
+      "end": "2025-11-28T00:00:00Z",
+      "app_ids": ["app_abc123"]
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "5",
+    "result": {
+      "period": {
+        "start": "2025-11-21T00:00:00Z",
+        "end": "2025-11-28T00:00:00Z"
+      },
+      "requests": 1250000,
+      "impressions": 1062500,
+      "revenue": 4250.00,
+      "fill_rate": 0.85,
+      "ecpm": 4.00
+    }
+  }
+}

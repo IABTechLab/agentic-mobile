@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/inventory/app.json",
+  "title": "App",
+  "description": "A mobile application registered for monetization",
+  "type": "object",
+  "required": ["id", "app_key", "bundle_id", "platform", "name", "status", "networks", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier",
+      "examples": ["app_abc123"]
+    },
+    "app_key": {
+      "type": "string",
+      "description": "SDK initialization key",
+      "examples": ["mcp_live_xyz789"]
+    },
+    "bundle_id": {
+      "type": "string",
+      "description": "Store bundle identifier",
+      "examples": ["com.example.app"]
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["IOS", "ANDROID"],
+      "description": "Target platform"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable application name",
+      "examples": ["Example Game"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "PAUSED", "ARCHIVED"],
+      "description": "Current status"
+    },
+    "networks": {
+      "type": "array",
+      "description": "Configured ad networks",
+      "items": {
+        "$ref": "network-config.json"
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "description": "Mobile privacy requirements for the app",
+      "properties": {
+        "att_required": { "type": "boolean" },
+        "privacy_sandbox_topics": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "skadnetwork_conversion_value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp (ISO 8601)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp (ISO 8601)"
+    }
+  }
+}

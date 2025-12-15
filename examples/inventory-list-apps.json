@@ -1,0 +1,52 @@
+{
+  "description": "List all active iOS apps",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "1",
+    "method": "inventory/list_apps",
+    "params": {
+      "platform": "IOS",
+      "status": "ACTIVE"
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "1",
+    "result": {
+      "apps": [
+        {
+          "id": "app_abc123",
+          "app_key": "mcp_live_xyz789",
+          "bundle_id": "com.example.game",
+          "platform": "IOS",
+          "name": "Example Game",
+          "status": "ACTIVE",
+          "networks": [
+            {"adapter": "meta", "enabled": true, "network_app_id": "123456789"},
+            {"adapter": "vungle", "enabled": true, "network_app_id": "vng_app_123"},
+            {"adapter": "inmobi", "enabled": true, "network_app_id": "inm_123456"}
+          ],
+          "created_at": "2025-01-15T10:00:00Z",
+          "updated_at": "2025-11-20T14:30:00Z"
+        },
+        {
+          "id": "app_def456",
+          "app_key": "mcp_live_abc123",
+          "bundle_id": "com.example.puzzle",
+          "platform": "IOS",
+          "name": "Puzzle Master",
+          "status": "ACTIVE",
+          "networks": [
+            {"adapter": "meta", "enabled": true},
+            {"adapter": "vungle", "enabled": true}
+          ],
+          "created_at": "2025-03-01T08:00:00Z",
+          "updated_at": "2025-10-15T16:45:00Z"
+        }
+      ],
+      "total": 2,
+      "limit": 50,
+      "offset": 0
+    }
+  }
+}

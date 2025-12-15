@@ -1,0 +1,54 @@
+{
+  "description": "Get revenue breakdown by network",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "6",
+    "method": "reporting/breakdown",
+    "params": {
+      "dimension": "network",
+      "start": "2025-11-21T00:00:00Z",
+      "end": "2025-11-28T00:00:00Z",
+      "app_ids": ["app_abc123"]
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "6",
+    "result": {
+      "dimension": "network",
+      "period": {
+        "start": "2025-11-21T00:00:00Z",
+        "end": "2025-11-28T00:00:00Z"
+      },
+      "rows": [
+        {
+          "key": "meta",
+          "label": "Meta Audience Network",
+          "requests": 500000,
+          "impressions": 450000,
+          "revenue": 2025.00,
+          "fill_rate": 0.90,
+          "ecpm": 4.50
+        },
+        {
+          "key": "vungle",
+          "label": "Liftoff (Vungle)",
+          "requests": 400000,
+          "impressions": 340000,
+          "revenue": 1360.00,
+          "fill_rate": 0.85,
+          "ecpm": 4.00
+        },
+        {
+          "key": "inmobi",
+          "label": "InMobi",
+          "requests": 350000,
+          "impressions": 280000,
+          "revenue": 980.00,
+          "fill_rate": 0.80,
+          "ecpm": 3.50
+        }
+      ]
+    }
+  }
+}

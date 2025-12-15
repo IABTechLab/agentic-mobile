@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/measurement/metrics.json",
+  "title": "MeasurementMetrics",
+  "description": "Mobile-specific measurement payloads for reporting.",
+  "type": "object",
+  "required": ["period", "metrics"],
+  "properties": {
+    "period": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Mobile-first KPIs",
+      "properties": {
+        "requests": { "type": "integer", "minimum": 0 },
+        "impressions": { "type": "integer", "minimum": 0 },
+        "revenue": { "type": "number", "minimum": 0 },
+        "ecpm": { "type": "number", "minimum": 0 },
+        "fill_rate": { "type": "number", "minimum": 0, "maximum": 100 },
+        "arpdau": { "type": "number", "minimum": 0, "description": "Average revenue per daily active user" },
+        "retention_day_1": { "type": "number", "minimum": 0, "maximum": 100 },
+        "retention_day_7": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ltv": { "type": "number", "minimum": 0, "description": "Lifetime value per install source" }
+      },
+      "additionalProperties": false
+    },
+    "dimensions": {
+      "type": "array",
+      "description": "Dimensions used to break down results",
+      "items": {
+        "type": "string",
+        "enum": ["app", "placement", "network", "country", "install_source", "cohort_day"]
+      }
+    }
+  },
+  "additionalProperties": false
+}

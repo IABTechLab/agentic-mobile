@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "agents": [
+    {
+      "id": "agent_inventory",
+      "name": "Inventory Manager",
+      "capabilities": ["inventory/list_apps", "inventory/list_placements"],
+      "endpoint": "/mcp"
+    },
+    {
+      "id": "agent_pricing",
+      "name": "Pricing Manager",
+      "capabilities": ["pricing/list_rules", "pricing/list_deals", "pricing/list_experiments"],
+      "endpoint": "/mcp"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+name: sdk-publish-dry-run
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install client deps
+        run: npm install
+        working-directory: client
+      - name: Build client
+        run: npm run build
+        working-directory: client
+      - name: Publish dry run
+        run: npm publish --dry-run
+        working-directory: client

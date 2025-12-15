@@ -1,0 +1,97 @@
+openapi: 3.1.0
+info:
+  title: MobileCP HTTP API
+  version: "0.1.1"
+  description: HTTP surface aligned with MCP tool names.
+servers:
+  - url: http://localhost:3000
+paths:
+  /.well-known/agent.json:
+    get:
+      summary: Fetch A2A agent card
+      responses:
+        "200":
+          description: Agent card document
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/v1/a2a/agent-card.json
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  protocols:
+                    type: array
+                    items:
+                      type: string
+  /mcp:
+    post:
+      summary: MCP JSON-RPC endpoint (tools/list, tools/call)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                jsonrpc:
+                  type: string
+                  enum: ["2.0"]
+                method:
+                  type: string
+                  enum: ["tools/list", "tools/call"]
+                params:
+                  type: object
+              required: ["jsonrpc", "method"]
+      responses:
+        "200":
+          description: MCP response
+          content:
+            application/json:
+              schema:
+                type: object
+  /a2a:
+    post:
+      summary: A2A JSON-RPC endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/v1/a2a/task.json
+      responses:
+        "200":
+          description: A2A response envelope
+          content:
+            application/json:
+              schema:
+                type: object
+  /a2a/subscribe:
+    post:
+      summary: Subscribe to A2A task updates (SSE)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                taskId:
+                  type: string
+              required: ["taskId"]
+      responses:
+        "200":
+          description: Event stream of task updates
+          content:
+            text/event-stream:
+              schema:
+                type: string

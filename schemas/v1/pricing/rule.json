@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/pricing/rule.json",
+  "title": "Rule",
+  "description": "A pricing rule that defines floor prices, network selection, and targeting",
+  "type": "object",
+  "required": ["id", "name", "priority", "placement_ids", "networks", "floor", "status", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier",
+      "examples": ["rule_abc123"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable rule name",
+      "examples": ["US iOS Premium"]
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Evaluation priority (higher = first)"
+    },
+    "placement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Placements this rule applies to"
+    },
+    "networks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Network adapters to call",
+      "examples": [["meta", "vungle", "inmobi"]]
+    },
+    "floor": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Floor price in USD CPM",
+      "examples": [5.0]
+    },
+    "targeting": {
+      "type": "object",
+      "description": "Optional targeting criteria",
+      "properties": {
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "description": "ISO 3166-1 alpha-3 country codes",
+          "examples": [["USA", "CAN", "GBR"]]
+        },
+        "os": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["IOS", "ANDROID"]
+          },
+          "description": "Target operating systems"
+        },
+        "os_version_min": {
+          "type": "string",
+          "description": "Minimum OS version",
+          "examples": ["14.0"]
+        }
+      }
+    },
+    "blocklist_id": {
+      "type": "string",
+      "description": "Associated block list ID"
+    },
+    "deal_id": {
+      "type": "string",
+      "description": "Associated PMP deal ID"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "PAUSED"],
+      "description": "Current status"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@mobilecp/client",
+  "version": "0.0.1",
+  "description": "Lightweight client for MobileCP HTTP/MCP endpoints",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["mobilecp", "mcp", "agent", "mobile-advertising"],
+  "author": "MobileCP Contributors",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

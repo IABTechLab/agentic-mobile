@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/pricing/experiment.json",
+  "title": "Experiment",
+  "description": "An A/B test experiment for pricing optimization",
+  "type": "object",
+  "required": ["id", "name", "placement_ids", "variants", "traffic_percent", "start_date", "status", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier",
+      "examples": ["exp_abc123"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable experiment name",
+      "examples": ["Floor Price Test"]
+    },
+    "placement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Placements included in experiment"
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExperimentVariant"
+      },
+      "minItems": 2,
+      "description": "Experiment variants"
+    },
+    "traffic_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percentage of traffic in experiment"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Experiment start date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Experiment end date (optional)"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "RUNNING", "COMPLETED"],
+      "description": "Current status"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "ExperimentVariant": {
+      "type": "object",
+      "required": ["name", "allocation"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Variant name",
+          "examples": ["control", "variant_a", "variant_b"]
+        },
+        "allocation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Traffic allocation (0-1, must sum to 1)"
+        },
+        "floor": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Override floor price (USD CPM)"
+        },
+        "networks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Override network selection"
+        }
+      }
+    }
+  }
+}

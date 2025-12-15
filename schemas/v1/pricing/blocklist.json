@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/pricing/blocklist.json",
+  "title": "Blocklist",
+  "description": "A list of blocked categories, domains, or apps",
+  "type": "object",
+  "required": ["id", "name", "type", "entries", "created_at", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier",
+      "examples": ["bl_abc123"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable list name",
+      "examples": ["Gambling & Adult"]
+    },
+    "type": {
+      "type": "string",
+      "enum": ["CATEGORY", "DOMAIN", "APP"],
+      "description": "Type of entries in the list"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List entries (IAB categories, domains, or app IDs)",
+      "examples": [["IAB25", "IAB25-1", "IAB25-2"]]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
