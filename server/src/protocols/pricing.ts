@@ -6,10 +6,11 @@
  * - pricing/list_deals, create_deal, update_deal, delete_deal
  * - pricing/list_blocklists, create_blocklist, update_blocklist
  * - pricing/list_experiments, create_experiment, update_experiment
+ * - pricing/update_deal_rtb
  */
 
 import { store } from "../store/index.js";
-import type { Blocklist, Deal, Experiment, Rule } from "../types/index.js";
+import type { Blocklist, Deal, Experiment, Rule, UpdateDealRtbRequest } from "../types/index.js";
 
 export const pricingHandlers = {
   // Rules
@@ -28,7 +29,9 @@ export const pricingHandlers = {
     const { rule_id, ...updates } = params;
     const rule = await store.updateRule(rule_id, updates);
     if (!rule) {
-      throw new Error(`Rule not found: ${rule_id}`);
+      throw new Error(
+        `Rule not found: ${rule_id}. Use pricing/list_rules to find available rules.`
+      );
     }
     return rule;
   },
@@ -54,7 +57,9 @@ export const pricingHandlers = {
     const { deal_id, ...updates } = params;
     const deal = await store.updateDeal(deal_id, updates);
     if (!deal) {
-      throw new Error(`Deal not found: ${deal_id}`);
+      throw new Error(
+        `Deal not found: ${deal_id}. Use pricing/list_deals to find available deals.`
+      );
     }
     return deal;
   },
@@ -62,6 +67,19 @@ export const pricingHandlers = {
   "pricing/delete_deal": async (params: { deal_id: string }) => {
     const deleted = await store.deleteDeal(params.deal_id);
     return { success: deleted };
+  },
+
+  "pricing/update_deal_rtb": async (params: UpdateDealRtbRequest) => {
+    const { deal_id, ...rtbFields } = params;
+    const deal = await store.listDeals().then((deals) => deals.find((d) => d.id === deal_id));
+    if (!deal) {
+      throw new Error(
+        `Deal not found: ${deal_id}. Use pricing/list_deals to find available deals.`
+      );
+    }
+    const mergedRtb = { ...deal.rtb_config, ...rtbFields };
+    const updated = await store.updateDeal(deal_id, { rtb_config: mergedRtb });
+    return updated;
   },
 
   // Blocklists
@@ -120,7 +138,8 @@ export const pricingTools = [
   },
   {
     name: "pricing/create_rule",
-    description: "Create a floor price rule",
+    description:
+      "Create a floor price rule. Supports optional private_auction flag and extended geo targeting.",
     inputSchema: {
       type: "object",
       properties: {
@@ -142,8 +161,30 @@ export const pricingTools = [
               items: { type: "string", enum: ["IOS", "ANDROID"] },
             },
             os_version_min: { type: "string" },
+            geo: {
+              type: "object",
+              properties: {
+                regions: { type: "array", items: { type: "string" } },
+                cities: { type: "array", items: { type: "string" } },
+                metros: { type: "array", items: { type: "string" } },
+                zip_codes: { type: "array", items: { type: "string" } },
+                lat_lon_radius: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      lat: { type: "number", minimum: -90, maximum: 90 },
+                      lon: { type: "number", minimum: -180, maximum: 180 },
+                      radius_km: { type: "number", minimum: 0 },
+                    },
+                    required: ["lat", "lon", "radius_km"],
+                  },
+                },
+              },
+            },
           },
         },
+        private_auction: { type: "boolean", default: false },
         blocklist_id: { type: "string" },
         deal_id: { type: "string" },
         status: { type: "string", enum: ["ACTIVE", "PAUSED"] },
@@ -153,7 +194,7 @@ export const pricingTools = [
   },
   {
     name: "pricing/update_rule",
-    description: "Update a pricing rule",
+    description: "Update a pricing rule. Supports private_auction flag and extended geo targeting.",
     inputSchema: {
       type: "object",
       properties: {
@@ -171,8 +212,30 @@ export const pricingTools = [
               items: { type: "string", enum: ["IOS", "ANDROID"] },
             },
             os_version_min: { type: "string" },
+            geo: {
+              type: "object",
+              properties: {
+                regions: { type: "array", items: { type: "string" } },
+                cities: { type: "array", items: { type: "string" } },
+                metros: { type: "array", items: { type: "string" } },
+                zip_codes: { type: "array", items: { type: "string" } },
+                lat_lon_radius: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      lat: { type: "number" },
+                      lon: { type: "number" },
+                      radius_km: { type: "number" },
+                    },
+                    required: ["lat", "lon", "radius_km"],
+                  },
+                },
+              },
+            },
           },
         },
+        private_auction: { type: "boolean" },
         blocklist_id: { type: "string" },
         deal_id: { type: "string" },
         status: { type: "string", enum: ["ACTIVE", "PAUSED"] },
@@ -198,7 +261,8 @@ export const pricingTools = [
   },
   {
     name: "pricing/create_deal",
-    description: "Create a PMP deal",
+    description:
+      "Create a PMP deal. Supports optional rtb_config for OpenRTB auction semantics (auction type, whitelisted domains, guaranteed flag).",
     inputSchema: {
       type: "object",
       properties: {
@@ -208,6 +272,19 @@ export const pricingTools = [
         start_date: { type: "string", format: "date-time" },
         end_date: { type: "string", format: "date-time" },
         status: { type: "string", enum: ["ACTIVE", "PAUSED"] },
+        rtb_config: {
+          type: "object",
+          properties: {
+            at: {
+              type: "integer",
+              enum: [1, 2, 3],
+              description: "Auction type: 1=first price, 2=second price, 3=fixed price",
+            },
+            wadomain: { type: "array", items: { type: "string" }, maxItems: 1000 },
+            guar: { type: "integer", enum: [0, 1] },
+            bidfloorcur: { type: "string", maxLength: 3 },
+          },
+        },
       },
       required: ["name", "floor", "buyers", "status"],
     },
@@ -235,6 +312,39 @@ export const pricingTools = [
     inputSchema: {
       type: "object",
       properties: { deal_id: { type: "string" } },
+      required: ["deal_id"],
+    },
+  },
+  {
+    name: "pricing/update_deal_rtb",
+    description:
+      "Set OpenRTB 2.6 deal auction semantics: auction type (1=first price, 2=second price, 3=fixed price), wadomain (whitelisted advertiser domains), guaranteed flag. Maps to BidRequest.imp[].pmp.deals[].",
+    inputSchema: {
+      type: "object",
+      properties: {
+        deal_id: { type: "string" },
+        at: {
+          type: "integer",
+          enum: [1, 2, 3],
+          description: "Auction type: 1=first price, 2=second price, 3=fixed price",
+        },
+        wadomain: {
+          type: "array",
+          items: { type: "string" },
+          maxItems: 1000,
+          description: "Whitelisted advertiser domains",
+        },
+        guar: {
+          type: "integer",
+          enum: [0, 1],
+          description: "0 = non-guaranteed, 1 = guaranteed delivery",
+        },
+        bidfloorcur: {
+          type: "string",
+          maxLength: 3,
+          description: "Currency for bid floor (ISO 4217)",
+        },
+      },
       required: ["deal_id"],
     },
   },

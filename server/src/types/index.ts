@@ -3,6 +3,19 @@
  * Auto-generated from JSON schemas in /schemas/v1/
  */
 
+// Re-export all OpenRTB types
+export * from "./openrtb.js";
+
+import type {
+  DealRtbConfig,
+  GeoTargeting,
+  PlacementRtbConfig,
+  RtbBannerFormat,
+  RtbNative,
+  RtbPublisher,
+  RtbVideo,
+} from "./openrtb.js";
+
 // ============================================================================
 // Common Types
 // ============================================================================
@@ -21,6 +34,13 @@ export interface PrivacyFields {
   att_required?: boolean;
   privacy_sandbox_topics?: string[];
   skadnetwork_conversion_value?: number;
+  coppa_compliant?: boolean;
+  gdpr_applies?: boolean;
+  gdpr_consent_required?: boolean;
+  us_privacy_applies?: boolean;
+  gpp_enabled?: boolean;
+  tcf_version?: "2.2" | "2.3";
+  dsa_applies?: boolean;
 }
 
 // ============================================================================
@@ -44,6 +64,9 @@ export interface App {
   status: Status;
   networks: NetworkConfig[];
   privacy?: PrivacyFields;
+  storeurl?: string;
+  cat?: string[];
+  publisher?: RtbPublisher;
   created_at: string;
   updated_at: string;
 }
@@ -58,6 +81,10 @@ export interface Placement {
   networks: NetworkConfig[];
   refresh_interval?: number;
   privacy?: PrivacyFields;
+  rtb_config?: PlacementRtbConfig;
+  banner_sizes?: RtbBannerFormat[];
+  video_config?: Partial<RtbVideo>;
+  native_config?: Partial<RtbNative>;
   created_at: string;
   updated_at: string;
 }
@@ -89,6 +116,7 @@ export interface RuleTargeting {
   countries?: string[]; // ISO 3166-1 alpha-3 codes (e.g., "USA", "CAN")
   os?: Platform[]; // Target operating systems
   os_version_min?: string; // Minimum OS version (e.g., "14.0")
+  geo?: GeoTargeting; // Extended geo targeting (additive, alongside countries)
 }
 
 export interface Rule {
@@ -101,6 +129,7 @@ export interface Rule {
   targeting?: RuleTargeting;
   blocklist_id?: string; // Associated blocklist ID
   deal_id?: string; // Associated PMP deal ID
+  private_auction?: boolean; // Enable private auction for this rule
   status: PricingStatus;
   created_at: string;
   updated_at: string;
@@ -109,10 +138,11 @@ export interface Rule {
 export interface Deal {
   id: string;
   name: string;
-  floor: number; // Floor price in USD CPM
-  buyers: string[]; // Allowed bidder seat IDs
+  floor: number; // Floor price in USD CPM (maps to OpenRTB bidfloor)
+  buyers: string[]; // Allowed bidder seat IDs (maps to OpenRTB wseat)
   start_date?: string; // Deal start date (ISO 8601)
   end_date?: string; // Deal end date (ISO 8601)
+  rtb_config?: DealRtbConfig; // OpenRTB auction semantics
   status: PricingStatus;
   created_at: string;
   updated_at: string;

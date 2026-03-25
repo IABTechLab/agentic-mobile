@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/rtb/pmp.json",
+  "title": "PMP",
+  "description": "Reference schema documenting OpenRTB 2.6 Private Marketplace object. PMP deals here are NOT MobileCP Deal entities \u2014 they use OpenRTB-specific fields.",
+  "type": "object",
+  "$defs": {
+    "RtbDeal": {
+      "type": "object",
+      "description": "An OpenRTB 2.6 deal within a PMP object.",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Unique deal identifier."
+        },
+        "bidfloor": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Minimum bid for this deal in CPM."
+        },
+        "bidfloorcur": {
+          "type": "string",
+          "maxLength": 3,
+          "default": "USD",
+          "description": "Currency of the bid floor using ISO-4217 alpha codes."
+        },
+        "at": {
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "Auction type. 1=First Price, 2=Second Price Plus, 3=Fixed Price."
+        },
+        "wseat": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 64 },
+          "maxItems": 1000,
+          "description": "Allowed buyer seat IDs."
+        },
+        "wadomain": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 256 },
+          "maxItems": 1000,
+          "description": "Allowed advertiser domains."
+        },
+        "ext": {
+          "type": "object",
+          "description": "Vendor-specific extensions."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "private_auction": {
+      "type": "integer",
+      "enum": [0, 1],
+      "default": 0,
+      "description": "Auction eligibility flag. 0=all bids accepted, 1=deals-only."
+    },
+    "deals": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RtbDeal" },
+      "maxItems": 100,
+      "description": "Array of OpenRTB deal objects."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Vendor-specific extensions."
+    }
+  },
+  "additionalProperties": false
+}

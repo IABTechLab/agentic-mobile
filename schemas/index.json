@@ -35,6 +35,15 @@
       ],
       "common": [
         "schemas/v1/common/enums.json"
+      ],
+      "rtb": [
+        "schemas/v1/rtb/banner.json",
+        "schemas/v1/rtb/video.json",
+        "schemas/v1/rtb/native.json",
+        "schemas/v1/rtb/device.json",
+        "schemas/v1/rtb/geo.json",
+        "schemas/v1/rtb/regs.json",
+        "schemas/v1/rtb/pmp.json"
       ]
     }
   }

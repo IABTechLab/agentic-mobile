@@ -81,6 +81,11 @@
       "type": "string",
       "description": "Associated PMP deal ID"
     },
+    "private_auction": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable private auction for this rule"
+    },
     "status": {
       "type": "string",
       "enum": ["ACTIVE", "PAUSED"],

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/rtb/device.json",
+  "title": "Device",
+  "description": "Reference schema documenting OpenRTB 2.6 Device object structure for bid requests. Not directly configurable via tools.",
+  "type": "object",
+  "$defs": {
+    "StructuredUserAgent": {
+      "type": "object",
+      "description": "Structured User-Agent data per UA-CH specification.",
+      "properties": {
+        "browsers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "brand": {
+                "type": "string",
+                "maxLength": 64,
+                "description": "Browser brand name."
+              },
+              "version": {
+                "type": "array",
+                "items": { "type": "string", "maxLength": 16 },
+                "maxItems": 4,
+                "description": "Version components as strings."
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 20,
+          "description": "Array of browser brand/version objects."
+        },
+        "platform": {
+          "type": "object",
+          "properties": {
+            "brand": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "Platform brand, e.g. Android, iOS."
+            },
+            "version": {
+              "type": "array",
+              "items": { "type": "string", "maxLength": 16 },
+              "maxItems": 4,
+              "description": "Platform version components."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Platform brand and version."
+        },
+        "mobile": {
+          "type": "integer",
+          "enum": [0, 1],
+          "description": "Whether the device is a mobile device. 0=no, 1=yes."
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Device model."
+        },
+        "source": {
+          "type": "integer",
+          "enum": [0, 1, 2, 3],
+          "description": "Source of the UA data. 0=Unknown, 1=UA-CH (full), 2=UA-CH (reduced), 3=Parsed from UA string."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "devicetype": {
+      "type": "integer",
+      "description": "Device type (OpenRTB Table 5.21). 1=Mobile/Tablet, 4=Phone, 5=Tablet, etc."
+    },
+    "make": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Device make, e.g. Apple, Samsung."
+    },
+    "model": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Device model, e.g. iPhone 15, Galaxy S24."
+    },
+    "os": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "Operating system, e.g. iOS, Android."
+    },
+    "osv": {
+      "type": "string",
+      "maxLength": 16,
+      "description": "Operating system version, e.g. 17.4, 14.0."
+    },
+    "hwv": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "Hardware version of the device."
+    },
+    "ifa": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "description": "ID for advertisers (IDFA/GAID) as UUID."
+    },
+    "ua": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Browser or app user-agent string."
+    },
+    "ip": {
+      "type": "string",
+      "format": "ipv4",
+      "description": "IPv4 address closest to the device."
+    },
+    "ipv6": {
+      "type": "string",
+      "format": "ipv6",
+      "description": "IPv6 address closest to the device."
+    },
+    "carrier": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Mobile carrier as ISP name."
+    },
+    "mccmnc": {
+      "type": "string",
+      "maxLength": 8,
+      "description": "Mobile Country Code and Mobile Network Code, e.g. 310-005."
+    },
+    "connectiontype": {
+      "type": "integer",
+      "description": "Network connection type (OpenRTB Table 5.22)."
+    },
+    "dnt": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Do Not Track flag. 0=tracking unrestricted, 1=do not track."
+    },
+    "lmt": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Limit Ad Tracking signal. 0=unrestricted, 1=limited."
+    },
+    "language": {
+      "type": "string",
+      "maxLength": 8,
+      "description": "Device language using ISO-639-1-alpha-2."
+    },
+    "w": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Physical width of the screen in pixels."
+    },
+    "h": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Physical height of the screen in pixels."
+    },
+    "ppi": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Screen size as pixels per linear inch."
+    },
+    "pxratio": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Ratio of physical pixels to device-independent pixels."
+    },
+    "js": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Whether JavaScript is supported. 0=no, 1=yes."
+    },
+    "geofetch": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Whether the geolocation API is available. 0=no, 1=yes."
+    },
+    "sua": {
+      "$ref": "#/$defs/StructuredUserAgent",
+      "description": "Structured User-Agent information."
+    },
+    "geo": {
+      "$ref": "geo.json",
+      "description": "Geolocation of the device."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Vendor-specific extensions."
+    }
+  },
+  "additionalProperties": false
+}

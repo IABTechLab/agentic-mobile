@@ -41,6 +41,16 @@
       "format": "date-time",
       "description": "Deal end date (ISO 8601)"
     },
+    "rtb_config": {
+      "type": "object",
+      "description": "OpenRTB 2.6 deal auction semantics. Deal.buyers maps to OpenRTB wseat; Deal.floor maps to bidfloor.",
+      "properties": {
+        "at": { "type": "integer", "enum": [1, 2, 3], "description": "Auction type: 1=first price, 2=second price, 3=fixed price" },
+        "wadomain": { "type": "array", "items": { "type": "string" }, "maxItems": 1000, "description": "Whitelisted advertiser domains" },
+        "guar": { "type": "integer", "enum": [0, 1], "description": "0 = non-guaranteed, 1 = guaranteed delivery" },
+        "bidfloorcur": { "type": "string", "maxLength": 3, "default": "USD", "description": "Currency for bid floor (ISO 4217)" }
+      }
+    },
     "status": {
       "type": "string",
       "enum": ["ACTIVE", "PAUSED"],

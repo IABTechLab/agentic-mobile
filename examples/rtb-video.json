@@ -1,0 +1,21 @@
+{
+  "mimes": ["video/mp4", "video/webm"],
+  "minduration": 5,
+  "maxduration": 30,
+  "protocols": [2, 5, 6],
+  "w": 1920,
+  "h": 1080,
+  "startdelay": 0,
+  "plcmt": 1,
+  "linearity": 1,
+  "skip": 1,
+  "skipmin": 5,
+  "skipafter": 5,
+  "playbackmethod": [1, 2],
+  "delivery": [2],
+  "pos": 7,
+  "api": [1, 2],
+  "minbitrate": 300,
+  "maxbitrate": 1500,
+  "ext": {}
+}

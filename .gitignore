@@ -34,3 +34,6 @@ coverage/
 tmp/
 temp/
 *.tmp
+
+# Local planning artifacts
+docs/plans/

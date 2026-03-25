@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/rtb/video.json",
+  "title": "Video",
+  "description": "OpenRTB 2.6 Video object. Configurable schema that agents can set via tools to define video ad slot parameters.",
+  "type": "object",
+  "required": ["mimes"],
+  "properties": {
+    "mimes": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 64 },
+      "minItems": 1,
+      "maxItems": 20,
+      "description": "Supported MIME types, e.g. video/mp4, video/webm. Required."
+    },
+    "minduration": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum video ad duration in seconds."
+    },
+    "maxduration": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum video ad duration in seconds."
+    },
+    "protocols": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 20,
+      "description": "Supported video protocols (OpenRTB Table 5.8)."
+    },
+    "w": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Width of the video player in device-independent pixels."
+    },
+    "h": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Height of the video player in device-independent pixels."
+    },
+    "startdelay": {
+      "type": "integer",
+      "description": "Start delay in seconds. 0=pre-roll, >0=mid-roll, -1=generic mid-roll, -2=generic post-roll."
+    },
+    "plcmt": {
+      "type": "integer",
+      "enum": [1, 2, 3, 4],
+      "description": "Video placement type (OpenRTB 2.6). 1=In-Stream, 2=Accompanying Content, 3=Interstitial, 4=No Content/Standalone."
+    },
+    "linearity": {
+      "type": "integer",
+      "enum": [1, 2],
+      "description": "Whether the impression must be linear (1) or non-linear (2)."
+    },
+    "skip": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Whether the player can allow the video to be skipped. 0=no, 1=yes."
+    },
+    "skipmin": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum ad duration in seconds before skip is enabled."
+    },
+    "skipafter": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of seconds a video must play before skip is enabled."
+    },
+    "playbackmethod": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 10,
+      "description": "Allowed playback methods (OpenRTB Table 5.10)."
+    },
+    "delivery": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 10,
+      "description": "Supported delivery methods (OpenRTB Table 5.15)."
+    },
+    "pos": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3, 4, 5, 6, 7],
+      "description": "Ad position on screen (OpenRTB Table 5.4)."
+    },
+    "companionad": {
+      "type": "array",
+      "items": { "$ref": "banner.json" },
+      "maxItems": 20,
+      "description": "Array of Banner objects for companion ads."
+    },
+    "api": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 10,
+      "description": "Supported API frameworks (OpenRTB Table 5.6)."
+    },
+    "minbitrate": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum bit rate in Kbps."
+    },
+    "maxbitrate": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum bit rate in Kbps."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Vendor-specific extensions."
+    }
+  },
+  "additionalProperties": false
+}

@@ -325,10 +325,17 @@ Manages apps, placements, network configurations, and SDK settings.
 |------|-------------|
 | `inventory/list_apps` | List apps with filtering |
 | `inventory/get_app` | Get app details |
+| `inventory/create_app` | Create app (supports RTB fields: storeurl, cat, publisher) |
 | `inventory/update_app` | Update app configuration |
+| `inventory/get_placement` | Get placement by ID including all RTB configuration |
 | `inventory/list_placements` | List placements |
-| `inventory/update_placement` | Update placement |
+| `inventory/create_placement` | Create placement (supports RTB fields: rtb_config, banner_sizes, video_config) |
+| `inventory/update_placement` | Update placement configuration |
 | `inventory/get_sdk_config` | Get SDK initialization config |
+| `inventory/update_banner_config` | Set OpenRTB 2.6 banner sizes/attributes for BANNER placements |
+| `inventory/update_video_config` | Set OpenRTB 2.6 video attributes for INTERSTITIAL/REWARDED/APP_OPEN placements |
+| `inventory/update_placement_rtb` | Set impression-level RTB fields (displaymanager, secure, bidfloorcur) |
+| `inventory/update_app_rtb` | Set app-level RTB fields (storeurl, IAB categories, publisher) |
 
 #### Schemas
 
@@ -392,19 +399,20 @@ Configures pricing rules, deals, block lists, and experiments.
 | Task | Description |
 |------|-------------|
 | `pricing/list_rules` | List pricing rules |
-| `pricing/get_rule` | Get rule details |
-| `pricing/create_rule` | Create rule |
+| `pricing/create_rule` | Create rule (supports private_auction, extended geo targeting) |
 | `pricing/update_rule` | Update rule |
 | `pricing/delete_rule` | Delete rule |
 | `pricing/list_deals` | List PMP deals |
-| `pricing/create_deal` | Create deal |
+| `pricing/create_deal` | Create deal (supports rtb_config: auction type, wadomain, guaranteed) |
 | `pricing/update_deal` | Update deal |
+| `pricing/delete_deal` | Delete deal |
+| `pricing/update_deal_rtb` | Set OpenRTB 2.6 deal auction semantics (auction type, wadomain, guaranteed flag) |
 | `pricing/list_blocklists` | List block lists |
-| `pricing/update_blocklist` | Create/update block list |
+| `pricing/create_blocklist` | Create block list |
+| `pricing/update_blocklist` | Update block list |
 | `pricing/list_experiments` | List experiments |
 | `pricing/create_experiment` | Create experiment |
-| `pricing/get_experiment_results` | Get results |
-| `pricing/stop_experiment` | Stop experiment |
+| `pricing/update_experiment` | Update experiment |
 
 #### Schemas
 
@@ -582,6 +590,31 @@ interface Breakdown {
   }[]
 }
 ```
+
+---
+
+### 7.4 OpenRTB 2.6 Schema Objects
+
+MobileCP provides OpenRTB 2.6 compatible schemas in `schemas/v1/rtb/` for interoperability with the RTB ecosystem.
+
+#### Schema Categories
+
+| Category | Schemas | Purpose |
+|----------|---------|---------|
+| **Configurable** | banner, video, native | Agents configure these via dedicated MCP tools |
+| **Reference** | device, geo, regs, pmp | Document bid-request structure; not directly stored |
+
+#### Enum Boundary
+
+MobileCP domain fields use string enums and booleans (e.g., `status: "ACTIVE"`, `private_auction: true`). OpenRTB fields within `rtb_config` and `schemas/v1/rtb/` use OpenRTB integer conventions (`secure: 1`, `skip: 0`).
+
+#### Format-Specific Tools
+
+- **BANNER placements**: Use `inventory/update_banner_config` to set banner sizes and creative attributes
+- **INTERSTITIAL/REWARDED/APP_OPEN placements**: Use `inventory/update_video_config` to set video duration, protocols, skip behavior
+- **All placements**: Use `inventory/update_placement_rtb` for impression-level fields (displaymanager, secure, bidfloorcur)
+
+Format validation is enforced at the handler level — attempting to set banner config on a REWARDED placement returns an actionable error suggesting the correct tool.
 
 ---
 

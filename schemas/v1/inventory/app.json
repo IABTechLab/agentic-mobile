@@ -43,9 +43,30 @@
         "$ref": "network-config.json"
       }
     },
+    "storeurl": {
+      "type": "string",
+      "format": "uri",
+      "description": "App store URL for OpenRTB BidRequest.app.storeurl"
+    },
+    "cat": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 32 },
+      "maxItems": 100,
+      "description": "IAB content categories (maps to OpenRTB BidRequest.app.cat)"
+    },
+    "publisher": {
+      "type": "object",
+      "description": "Publisher info (maps to OpenRTB BidRequest.app.publisher)",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 255 },
+        "domain": { "type": "string", "maxLength": 255 },
+        "cat": { "type": "array", "items": { "type": "string" }, "maxItems": 100 }
+      }
+    },
     "privacy": {
       "type": "object",
-      "description": "Mobile privacy requirements for the app",
+      "description": "Publisher-level privacy configuration. Distinct from OpenRTB regs signals which are per-request.",
       "properties": {
         "att_required": { "type": "boolean" },
         "privacy_sandbox_topics": {
@@ -56,7 +77,14 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 63
-        }
+        },
+        "coppa_compliant": { "type": "boolean" },
+        "gdpr_applies": { "type": "boolean" },
+        "gdpr_consent_required": { "type": "boolean" },
+        "us_privacy_applies": { "type": "boolean" },
+        "gpp_enabled": { "type": "boolean" },
+        "tcf_version": { "type": "string", "enum": ["2.2", "2.3"] },
+        "dsa_applies": { "type": "boolean" }
       }
     },
     "created_at": {

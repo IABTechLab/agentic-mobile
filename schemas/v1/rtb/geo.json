@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/rtb/geo.json",
+  "title": "Geo",
+  "description": "Reference schema documenting OpenRTB 2.6 Geo object for bid requests.",
+  "type": "object",
+  "properties": {
+    "lat": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90,
+      "multipleOf": 0.01,
+      "description": "Latitude from -90.0 to +90.0, negative is south."
+    },
+    "lon": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "multipleOf": 0.01,
+      "description": "Longitude from -180.0 to +180.0, negative is west."
+    },
+    "type": {
+      "type": "integer",
+      "enum": [1, 2, 3],
+      "description": "Source of location data. 1=GPS/Location Services, 2=IP Address, 3=User provided."
+    },
+    "accuracy": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Estimated location accuracy in meters."
+    },
+    "lastfix": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Seconds since the geolocation fix was established."
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "Country code using ISO-3166-1-alpha-3."
+    },
+    "region": {
+      "type": "string",
+      "maxLength": 8,
+      "description": "Region code using ISO-3166-2."
+    },
+    "city": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "City name using UN/LOCODE."
+    },
+    "zip": {
+      "type": "string",
+      "maxLength": 16,
+      "description": "Postal/ZIP code."
+    },
+    "metro": {
+      "type": "string",
+      "maxLength": 16,
+      "description": "Google metro code (DMA code in the US)."
+    },
+    "utcoffset": {
+      "type": "integer",
+      "description": "Local time as UTC offset in minutes."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Vendor-specific extensions."
+    }
+  },
+  "additionalProperties": false
+}

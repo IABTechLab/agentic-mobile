@@ -48,13 +48,22 @@ const mcpHandlers: Record<string, (params: any) => Promise<unknown>> = {
 
 const mcpTools = [...inventoryTools, ...pricingTools, ...reportingTools];
 
+const MAX_BODY_SIZE = 1024 * 1024; // 1 MB
+
 /**
  * Parse JSON body from request
  */
 async function parseBody(req: IncomingMessage): Promise<unknown> {
   return new Promise((resolve, reject) => {
     let body = "";
-    req.on("data", (chunk) => {
+    let size = 0;
+    req.on("data", (chunk: Buffer | string) => {
+      size += typeof chunk === "string" ? Buffer.byteLength(chunk) : chunk.length;
+      if (size > MAX_BODY_SIZE) {
+        req.destroy();
+        reject(new Error("Request body too large"));
+        return;
+      }
       body += chunk;
     });
     req.on("end", () => {
