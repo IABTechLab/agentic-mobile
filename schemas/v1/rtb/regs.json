@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/rtb/regs.json",
+  "title": "Regs",
+  "description": "Reference schema documenting OpenRTB 2.6 Regulations/privacy signals for bid requests.",
+  "type": "object",
+  "properties": {
+    "coppa": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "COPPA flag. 0=not subject, 1=subject to COPPA."
+    },
+    "gdpr": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "GDPR applicability. 0=not in scope, 1=in scope."
+    },
+    "us_privacy": {
+      "type": "string",
+      "pattern": "^1[YNy-]{3}$",
+      "description": "US Privacy / CCPA consent string per IAB specification."
+    },
+    "gpp": {
+      "type": "string",
+      "maxLength": 2048,
+      "description": "IAB Global Privacy Platform consent string."
+    },
+    "gpp_sid": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 50,
+      "description": "Section IDs applying in the GPP string."
+    },
+    "dsa": {
+      "type": "object",
+      "description": "EU Digital Services Act (DSA) transparency signals.",
+      "properties": {
+        "required": {
+          "type": "integer",
+          "enum": [0, 1, 2, 3],
+          "description": "DSA information requirement. 0=not required, 1=supported/optional, 2=required, 3=required from publisher."
+        },
+        "pub_render": {
+          "type": "integer",
+          "enum": [0, 1, 2],
+          "description": "Publisher rendering preference. 0=can't render, 1=can render, 2=will render."
+        },
+        "data_to_pub": {
+          "type": "integer",
+          "enum": [0, 1, 2],
+          "description": "Data to publisher. 0=do not send, 1=optional, 2=send."
+        },
+        "transparency": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "domain": {
+                "type": "string",
+                "maxLength": 256,
+                "description": "Advertising system domain."
+              },
+              "dsaparams": {
+                "type": "array",
+                "items": { "type": "integer" },
+                "maxItems": 20,
+                "description": "DSA transparency parameter values."
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 100,
+          "description": "Array of transparency objects for each advertising system."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ext": {
+      "type": "object",
+      "description": "Vendor-specific extensions."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+{
+  "format": [
+    { "w": 320, "h": 50 },
+    { "w": 728, "h": 90 },
+    { "w": 300, "h": 250 }
+  ],
+  "w": 320,
+  "h": 50,
+  "btype": [1],
+  "battr": [13, 14],
+  "pos": 1,
+  "mimes": ["image/jpeg", "image/png", "image/gif"],
+  "topframe": 1,
+  "api": [3, 5],
+  "ext": {}
+}

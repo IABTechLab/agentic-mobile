@@ -1,0 +1,43 @@
+{
+  "devicetype": 4,
+  "make": "Apple",
+  "model": "iPhone",
+  "os": "iOS",
+  "osv": "17.4",
+  "hwv": "15,4",
+  "ifa": "550e8400-e29b-41d4-a716-446655440000",
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X)",
+  "sua": {
+    "browsers": [{ "brand": "Mobile Safari", "version": ["17", "4"] }],
+    "platform": { "brand": "iOS", "version": ["17", "4"] },
+    "mobile": 1,
+    "model": "iPhone",
+    "source": 2
+  },
+  "ip": "203.0.113.45",
+  "carrier": "Verizon",
+  "mccmnc": "311-480",
+  "connectiontype": 6,
+  "dnt": 0,
+  "lmt": 0,
+  "geo": {
+    "lat": 37.79,
+    "lon": -122.4,
+    "type": 2,
+    "accuracy": 50,
+    "country": "USA",
+    "region": "CA",
+    "city": "San Francisco",
+    "zip": "94105",
+    "metro": "807",
+    "utcoffset": -480
+  },
+  "language": "en",
+  "w": 390,
+  "h": 844,
+  "ppi": 460,
+  "pxratio": 3.0,
+  "js": 1,
+  "geofetch": 1,
+  "ext": {}
+}

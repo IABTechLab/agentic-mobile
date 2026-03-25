@@ -1,0 +1,20 @@
+{
+  "ver": "1.2",
+  "context": 1,
+  "plcmttype": 1,
+  "plcmtcnt": 1,
+  "seq": 0,
+  "assets": [
+    { "id": 1, "required": 1, "title": { "len": 90 } },
+    { "id": 2, "required": 1, "img": { "type": 3, "wmin": 300, "hmin": 250, "mimes": ["image/jpeg", "image/png"] } },
+    { "id": 3, "required": 0, "img": { "type": 1, "w": 50, "h": 50, "mimes": ["image/png"] } },
+    { "id": 4, "required": 1, "data": { "type": 1 } },
+    { "id": 5, "required": 1, "data": { "type": 12 } }
+  ],
+  "eventtrackers": [
+    { "event": 1, "methods": [1, 2] },
+    { "event": 2, "methods": [1] }
+  ],
+  "privacy": 0,
+  "ext": {}
+}

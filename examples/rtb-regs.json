@@ -1,0 +1,13 @@
+{
+  "coppa": 0,
+  "gdpr": 1,
+  "us_privacy": "1YNN",
+  "gpp": "DBACNYA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA",
+  "gpp_sid": [7],
+  "dsa": {
+    "required": 1,
+    "pub_render": 0,
+    "data_to_pub": 2
+  },
+  "ext": {}
+}

@@ -1,0 +1,15 @@
+{
+  "private_auction": 1,
+  "deals": [
+    {
+      "id": "deal-001",
+      "bidfloor": 10.0,
+      "bidfloorcur": "USD",
+      "at": 1,
+      "wseat": ["seat_123", "seat_456"],
+      "wadomain": ["advertiser.com"],
+      "ext": {}
+    }
+  ],
+  "ext": {}
+}

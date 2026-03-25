@@ -45,6 +45,52 @@
       "minimum": 5,
       "description": "Refresh interval in seconds"
     },
+    "rtb_config": {
+      "type": "object",
+      "description": "OpenRTB 2.6 impression-level fields (maps to BidRequest.imp[])",
+      "properties": {
+        "displaymanager": { "type": "string", "maxLength": 128, "description": "SDK name (e.g. MobileCP)" },
+        "displaymanagerver": { "type": "string", "maxLength": 32, "description": "SDK version" },
+        "secure": { "type": "integer", "enum": [0, 1], "description": "0 = non-secure, 1 = HTTPS required" },
+        "bidfloorcur": { "type": "string", "maxLength": 3, "default": "USD", "description": "Currency for bid floor (ISO 4217)" }
+      }
+    },
+    "banner_sizes": {
+      "type": "array",
+      "description": "OpenRTB 2.6 banner format sizes for BANNER placements",
+      "items": {
+        "type": "object",
+        "properties": {
+          "w": { "type": "integer", "minimum": 1 },
+          "h": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string" }
+        },
+        "required": ["w", "h"]
+      },
+      "maxItems": 50
+    },
+    "video_config": {
+      "type": "object",
+      "description": "OpenRTB 2.6 video attributes for INTERSTITIAL/REWARDED/APP_OPEN placements",
+      "properties": {
+        "mimes": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
+        "minduration": { "type": "integer", "minimum": 0 },
+        "maxduration": { "type": "integer", "minimum": 0 },
+        "protocols": { "type": "array", "items": { "type": "integer" }, "maxItems": 20 },
+        "skip": { "type": "integer", "enum": [0, 1] },
+        "skipafter": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "native_config": {
+      "type": "object",
+      "description": "OpenRTB Native Ads API 1.2 template for NATIVE placements",
+      "properties": {
+        "ver": { "type": "string", "default": "1.2" },
+        "context": { "type": "integer", "enum": [1, 2, 3] },
+        "plcmttype": { "type": "integer", "enum": [1, 2, 3, 4] },
+        "assets": { "type": "array", "items": { "type": "object" }, "maxItems": 50 }
+      }
+    },
     "privacy": {
       "type": "object",
       "description": "Placement-level privacy constraints",

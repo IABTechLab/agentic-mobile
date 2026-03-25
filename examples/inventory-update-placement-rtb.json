@@ -1,0 +1,56 @@
+{
+  "description": "Update a placement with OpenRTB 2.6 configuration",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "10",
+    "method": "tools/call",
+    "params": {
+      "name": "inventory/update_banner_config",
+      "arguments": {
+        "placement_id": "pl_abc123",
+        "banner_sizes": [
+          { "w": 320, "h": 50 },
+          { "w": 728, "h": 90 },
+          { "w": 300, "h": 250 }
+        ],
+        "rtb_config": {
+          "pos": 1,
+          "mimes": ["image/jpeg", "image/png"],
+          "api": [3, 5]
+        }
+      }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "10",
+    "result": {
+      "id": "pl_abc123",
+      "app_id": "app_abc123",
+      "name": "Main Banner",
+      "format": "BANNER",
+      "floor": 2.5,
+      "status": "ACTIVE",
+      "networks": [
+        { "adapter": "meta", "enabled": true, "network_placement_id": "123456789_987654321" }
+      ],
+      "refresh_interval": 30,
+      "rtb_config": {
+        "displaymanager": "MobileCP",
+        "displaymanagerver": "0.1.0",
+        "secure": 1,
+        "bidfloorcur": "USD",
+        "pos": 1,
+        "mimes": ["image/jpeg", "image/png"],
+        "api": [3, 5]
+      },
+      "banner_sizes": [
+        { "w": 320, "h": 50 },
+        { "w": 728, "h": 90 },
+        { "w": 300, "h": 250 }
+      ],
+      "created_at": "2025-01-15T10:30:00Z",
+      "updated_at": "2025-11-20T14:30:00Z"
+    }
+  }
+}

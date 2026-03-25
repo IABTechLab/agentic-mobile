@@ -1,0 +1,13 @@
+{
+  "lat": 37.79,
+  "lon": -122.4,
+  "type": 2,
+  "accuracy": 50,
+  "lastfix": 30,
+  "country": "USA",
+  "region": "CA",
+  "city": "San Francisco",
+  "zip": "94105",
+  "metro": "807",
+  "utcoffset": -480
+}

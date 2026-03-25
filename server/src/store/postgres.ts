@@ -12,78 +12,187 @@ function generateId(prefix: string): string {
   return `${prefix}_${randomUUID().replace(/-/g, "").slice(0, 12)}`;
 }
 
-const mapApp = (row: any): App => ({
-  id: row.id,
-  app_key: row.app_key,
-  bundle_id: row.bundle_id,
-  platform: row.platform,
-  name: row.name,
-  status: row.status,
-  networks: row.networks ?? [],
-  created_at: row.created_at.toISOString(),
-  updated_at: row.updated_at.toISOString(),
+// Column name allowlists to prevent SQL injection via dynamic column names
+const ALLOWED_APP_COLUMNS = new Set([
+  "name",
+  "status",
+  "networks",
+  "privacy",
+  "storeurl",
+  "cat",
+  "publisher",
+]);
+
+const ALLOWED_PLACEMENT_COLUMNS = new Set([
+  "name",
+  "format",
+  "floor",
+  "status",
+  "networks",
+  "refresh_interval",
+  "privacy",
+  "rtb_config",
+  "banner_sizes",
+  "video_config",
+  "native_config",
+]);
+
+const ALLOWED_RULE_COLUMNS = new Set([
+  "name",
+  "priority",
+  "placement_ids",
+  "networks",
+  "floor",
+  "targeting",
+  "blocklist_id",
+  "deal_id",
+  "status",
+  "private_auction",
+]);
+
+const ALLOWED_DEAL_COLUMNS = new Set([
+  "name",
+  "floor",
+  "buyers",
+  "start_date",
+  "end_date",
+  "status",
+  "rtb_config",
+]);
+
+const ALLOWED_BLOCKLIST_COLUMNS = new Set(["name", "type", "entries"]);
+
+const ALLOWED_EXPERIMENT_COLUMNS = new Set([
+  "name",
+  "placement_ids",
+  "variants",
+  "traffic_percent",
+  "start_date",
+  "end_date",
+  "status",
+]);
+
+// JSON-type columns that need JSON.stringify before passing to pg
+const JSONB_COLUMNS = new Set([
+  "networks",
+  "privacy",
+  "targeting",
+  "variants",
+  "rtb_config",
+  "banner_sizes",
+  "video_config",
+  "native_config",
+  "publisher",
+  "cat",
+]);
+
+function buildUpdateFields(
+  updates: Record<string, unknown>,
+  allowedColumns: Set<string>
+): { fields: string[]; values: unknown[] } {
+  const fields: string[] = [];
+  const values: unknown[] = [];
+  let idx = 1;
+  for (const [key, value] of Object.entries(updates)) {
+    if (!allowedColumns.has(key)) continue;
+    fields.push(`"${key}" = $${idx++}`);
+    if (
+      JSONB_COLUMNS.has(key) &&
+      value !== null &&
+      value !== undefined &&
+      typeof value === "object"
+    ) {
+      values.push(JSON.stringify(value));
+    } else {
+      values.push(value);
+    }
+  }
+  return { fields, values };
+}
+
+const mapApp = (row: Record<string, unknown>): App => ({
+  id: row.id as string,
+  app_key: row.app_key as string,
+  bundle_id: row.bundle_id as string,
+  platform: row.platform as App["platform"],
+  name: row.name as string,
+  status: row.status as App["status"],
+  networks: (row.networks as App["networks"]) ?? [],
+  privacy: (row.privacy as App["privacy"]) ?? undefined,
+  storeurl: (row.storeurl as string) ?? undefined,
+  cat: (row.cat as string[]) ?? undefined,
+  publisher: (row.publisher as App["publisher"]) ?? undefined,
+  created_at: (row.created_at as Date).toISOString(),
+  updated_at: (row.updated_at as Date).toISOString(),
 });
 
-const mapPlacement = (row: any): Placement => ({
-  id: row.id,
-  app_id: row.app_id,
-  name: row.name,
-  format: row.format,
+const mapPlacement = (row: Record<string, unknown>): Placement => ({
+  id: row.id as string,
+  app_id: row.app_id as string,
+  name: row.name as string,
+  format: row.format as Placement["format"],
   floor: Number(row.floor),
-  status: row.status,
-  networks: row.networks ?? [],
-  refresh_interval: row.refresh_interval ?? undefined,
-  created_at: row.created_at.toISOString(),
-  updated_at: row.updated_at.toISOString(),
+  status: row.status as Placement["status"],
+  networks: (row.networks as Placement["networks"]) ?? [],
+  refresh_interval: (row.refresh_interval as number) ?? undefined,
+  privacy: (row.privacy as Placement["privacy"]) ?? undefined,
+  rtb_config: (row.rtb_config as Placement["rtb_config"]) ?? undefined,
+  banner_sizes: (row.banner_sizes as Placement["banner_sizes"]) ?? undefined,
+  video_config: (row.video_config as Placement["video_config"]) ?? undefined,
+  native_config: (row.native_config as Placement["native_config"]) ?? undefined,
+  created_at: (row.created_at as Date).toISOString(),
+  updated_at: (row.updated_at as Date).toISOString(),
 });
 
-const mapRule = (row: any): Rule => ({
-  id: row.id,
-  name: row.name,
-  priority: row.priority,
-  placement_ids: row.placement_ids ?? [],
-  networks: row.networks ?? [],
+const mapRule = (row: Record<string, unknown>): Rule => ({
+  id: row.id as string,
+  name: row.name as string,
+  priority: row.priority as number,
+  placement_ids: (row.placement_ids as string[]) ?? [],
+  networks: (row.networks as string[]) ?? [],
   floor: Number(row.floor),
-  targeting: row.targeting ?? undefined,
-  blocklist_id: row.blocklist_id ?? undefined,
-  deal_id: row.deal_id ?? undefined,
-  status: row.status,
-  created_at: row.created_at.toISOString(),
-  updated_at: row.updated_at.toISOString(),
+  targeting: (row.targeting as Rule["targeting"]) ?? undefined,
+  blocklist_id: (row.blocklist_id as string) ?? undefined,
+  deal_id: (row.deal_id as string) ?? undefined,
+  status: row.status as Rule["status"],
+  private_auction: (row.private_auction as boolean) ?? undefined,
+  created_at: (row.created_at as Date).toISOString(),
+  updated_at: (row.updated_at as Date).toISOString(),
 });
 
-const mapDeal = (row: any): Deal => ({
-  id: row.id,
-  name: row.name,
+const mapDeal = (row: Record<string, unknown>): Deal => ({
+  id: row.id as string,
+  name: row.name as string,
   floor: Number(row.floor),
-  buyers: row.buyers ?? [],
-  start_date: row.start_date ? row.start_date.toISOString() : undefined,
-  end_date: row.end_date ? row.end_date.toISOString() : undefined,
-  status: row.status,
-  created_at: row.created_at.toISOString(),
-  updated_at: row.updated_at.toISOString(),
+  buyers: (row.buyers as string[]) ?? [],
+  start_date: row.start_date ? (row.start_date as Date).toISOString() : undefined,
+  end_date: row.end_date ? (row.end_date as Date).toISOString() : undefined,
+  status: row.status as Deal["status"],
+  rtb_config: (row.rtb_config as Deal["rtb_config"]) ?? undefined,
+  created_at: (row.created_at as Date).toISOString(),
+  updated_at: (row.updated_at as Date).toISOString(),
 });
 
-const mapBlocklist = (row: any): Blocklist => ({
-  id: row.id,
-  name: row.name,
-  type: row.type,
-  entries: row.entries ?? [],
-  created_at: row.created_at.toISOString(),
-  updated_at: row.updated_at.toISOString(),
+const mapBlocklist = (row: Record<string, unknown>): Blocklist => ({
+  id: row.id as string,
+  name: row.name as string,
+  type: row.type as Blocklist["type"],
+  entries: (row.entries as string[]) ?? [],
+  created_at: (row.created_at as Date).toISOString(),
+  updated_at: (row.updated_at as Date).toISOString(),
 });
 
-const mapExperiment = (row: any): Experiment => ({
-  id: row.id,
-  name: row.name,
-  placement_ids: row.placement_ids ?? [],
-  variants: row.variants ?? [],
-  traffic_percent: row.traffic_percent,
-  start_date: row.start_date.toISOString(),
-  end_date: row.end_date ? row.end_date.toISOString() : undefined,
-  status: row.status,
-  created_at: row.created_at.toISOString(),
-  updated_at: row.updated_at.toISOString(),
+const mapExperiment = (row: Record<string, unknown>): Experiment => ({
+  id: row.id as string,
+  name: row.name as string,
+  placement_ids: (row.placement_ids as string[]) ?? [],
+  variants: (row.variants as Experiment["variants"]) ?? [],
+  traffic_percent: row.traffic_percent as number,
+  start_date: (row.start_date as Date).toISOString(),
+  end_date: row.end_date ? (row.end_date as Date).toISOString() : undefined,
+  status: row.status as Experiment["status"],
+  created_at: (row.created_at as Date).toISOString(),
+  updated_at: (row.updated_at as Date).toISOString(),
 });
 
 export const store: Store = {
@@ -98,7 +207,7 @@ export const store: Store = {
     const offset = filters.offset ?? 0;
 
     const where: string[] = [];
-    const values: any[] = [];
+    const values: unknown[] = [];
     let idx = 1;
 
     if (filters.platform) {
@@ -136,8 +245,8 @@ export const store: Store = {
     const id = generateId("app");
     const now = new Date();
     const { rows } = await pool.query(
-      `INSERT INTO apps (id, app_key, bundle_id, platform, name, status, networks, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8) RETURNING *`,
+      `INSERT INTO apps (id, app_key, bundle_id, platform, name, status, networks, privacy, storeurl, cat, publisher, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $12) RETURNING *`,
       [
         id,
         data.app_key,
@@ -146,6 +255,10 @@ export const store: Store = {
         data.name,
         data.status,
         JSON.stringify(data.networks),
+        data.privacy ? JSON.stringify(data.privacy) : null,
+        data.storeurl ?? null,
+        data.cat ?? null,
+        data.publisher ? JSON.stringify(data.publisher) : null,
         now,
       ]
     );
@@ -153,14 +266,12 @@ export const store: Store = {
   },
 
   async updateApp(id: string, updates: Partial<App>) {
-    const fields = [];
-    const values: any[] = [];
-    let idx = 1;
-    for (const [key, value] of Object.entries(updates)) {
-      fields.push(`${key} = $${idx++}`);
-      values.push(value);
-    }
+    const { fields, values } = buildUpdateFields(
+      updates as Record<string, unknown>,
+      ALLOWED_APP_COLUMNS
+    );
     values.push(id);
+    const idx = values.length;
     const setClause = fields.length
       ? `${fields.join(", ")}, updated_at = NOW()`
       : "updated_at = NOW()";
@@ -174,7 +285,7 @@ export const store: Store = {
   // Placements
   async listPlacements(appId: string, filters: { format?: string; status?: string }) {
     const where = ["app_id = $1"];
-    const values: any[] = [appId];
+    const values: unknown[] = [appId];
     let idx = 2;
     if (filters.format) {
       where.push(`format = $${idx++}`);
@@ -201,8 +312,8 @@ export const store: Store = {
     const id = generateId("pl");
     const now = new Date();
     const { rows } = await pool.query(
-      `INSERT INTO placements (id, app_id, name, format, floor, status, networks, refresh_interval, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9) RETURNING *`,
+      `INSERT INTO placements (id, app_id, name, format, floor, status, networks, refresh_interval, privacy, rtb_config, banner_sizes, video_config, native_config, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $14) RETURNING *`,
       [
         id,
         data.app_id,
@@ -212,6 +323,11 @@ export const store: Store = {
         data.status,
         JSON.stringify(data.networks),
         data.refresh_interval ?? null,
+        data.privacy ? JSON.stringify(data.privacy) : null,
+        data.rtb_config ? JSON.stringify(data.rtb_config) : null,
+        data.banner_sizes ? JSON.stringify(data.banner_sizes) : null,
+        data.video_config ? JSON.stringify(data.video_config) : null,
+        data.native_config ? JSON.stringify(data.native_config) : null,
         now,
       ]
     );
@@ -219,14 +335,12 @@ export const store: Store = {
   },
 
   async updatePlacement(id: string, updates: Partial<Placement>) {
-    const fields = [];
-    const values: any[] = [];
-    let idx = 1;
-    for (const [key, value] of Object.entries(updates)) {
-      fields.push(`${key} = $${idx++}`);
-      values.push(value);
-    }
+    const { fields, values } = buildUpdateFields(
+      updates as Record<string, unknown>,
+      ALLOWED_PLACEMENT_COLUMNS
+    );
     values.push(id);
+    const idx = values.length;
     const setClause = fields.length
       ? `${fields.join(", ")}, updated_at = NOW()`
       : "updated_at = NOW()";
@@ -249,13 +363,13 @@ export const store: Store = {
 
     return {
       app_key: appKey,
-      placements: placementsResult.rows.map((p: any) => ({
-        id: p.id,
-        name: p.name,
-        format: p.format,
-        networks: p.networks ?? [],
+      placements: placementsResult.rows.map((p: Record<string, unknown>) => ({
+        id: p.id as string,
+        name: p.name as string,
+        format: p.format as Placement["format"],
+        networks: (p.networks as Placement["networks"]) ?? [],
         floor: Number(p.floor),
-        refresh_interval: p.refresh_interval ?? undefined,
+        refresh_interval: (p.refresh_interval as number) ?? undefined,
       })),
       global_settings: {
         test_mode: false,
@@ -276,8 +390,8 @@ export const store: Store = {
     const id = generateId("rule");
     const now = new Date();
     const { rows } = await pool.query(
-      `INSERT INTO rules (id, name, priority, placement_ids, networks, floor, targeting, blocklist_id, deal_id, status, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $11) RETURNING *`,
+      `INSERT INTO rules (id, name, priority, placement_ids, networks, floor, targeting, blocklist_id, deal_id, status, private_auction, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $12) RETURNING *`,
       [
         id,
         data.name,
@@ -285,10 +399,11 @@ export const store: Store = {
         data.placement_ids,
         data.networks,
         data.floor,
-        data.targeting ?? null,
+        data.targeting ? JSON.stringify(data.targeting) : null,
         data.blocklist_id ?? null,
         data.deal_id ?? null,
         data.status,
+        data.private_auction ?? false,
         now,
       ]
     );
@@ -296,14 +411,12 @@ export const store: Store = {
   },
 
   async updateRule(id: string, updates: Partial<Rule>) {
-    const fields = [];
-    const values: any[] = [];
-    let idx = 1;
-    for (const [key, value] of Object.entries(updates)) {
-      fields.push(`${key} = $${idx++}`);
-      values.push(value);
-    }
+    const { fields, values } = buildUpdateFields(
+      updates as Record<string, unknown>,
+      ALLOWED_RULE_COLUMNS
+    );
     values.push(id);
+    const idx = values.length;
     const setClause = fields.length
       ? `${fields.join(", ")}, updated_at = NOW()`
       : "updated_at = NOW()";
@@ -329,8 +442,8 @@ export const store: Store = {
     const id = generateId("deal");
     const now = new Date();
     const { rows } = await pool.query(
-      `INSERT INTO deals (id, name, floor, buyers, start_date, end_date, status, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8) RETURNING *`,
+      `INSERT INTO deals (id, name, floor, buyers, start_date, end_date, status, rtb_config, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9) RETURNING *`,
       [
         id,
         data.name,
@@ -339,6 +452,7 @@ export const store: Store = {
         data.start_date ?? null,
         data.end_date ?? null,
         data.status,
+        data.rtb_config ? JSON.stringify(data.rtb_config) : null,
         now,
       ]
     );
@@ -346,14 +460,12 @@ export const store: Store = {
   },
 
   async updateDeal(id: string, updates: Partial<Deal>) {
-    const fields = [];
-    const values: any[] = [];
-    let idx = 1;
-    for (const [key, value] of Object.entries(updates)) {
-      fields.push(`${key} = $${idx++}`);
-      values.push(value);
-    }
+    const { fields, values } = buildUpdateFields(
+      updates as Record<string, unknown>,
+      ALLOWED_DEAL_COLUMNS
+    );
     values.push(id);
+    const idx = values.length;
     const setClause = fields.length
       ? `${fields.join(", ")}, updated_at = NOW()`
       : "updated_at = NOW()";
@@ -387,14 +499,12 @@ export const store: Store = {
   },
 
   async updateBlocklist(id: string, updates: Partial<Blocklist>) {
-    const fields = [];
-    const values: any[] = [];
-    let idx = 1;
-    for (const [key, value] of Object.entries(updates)) {
-      fields.push(`${key} = $${idx++}`);
-      values.push(value);
-    }
+    const { fields, values } = buildUpdateFields(
+      updates as Record<string, unknown>,
+      ALLOWED_BLOCKLIST_COLUMNS
+    );
     values.push(id);
+    const idx = values.length;
     const setClause = fields.length
       ? `${fields.join(", ")}, updated_at = NOW()`
       : "updated_at = NOW()";
@@ -433,14 +543,12 @@ export const store: Store = {
   },
 
   async updateExperiment(id: string, updates: Partial<Experiment>) {
-    const fields = [];
-    const values: any[] = [];
-    let idx = 1;
-    for (const [key, value] of Object.entries(updates)) {
-      fields.push(`${key} = $${idx++}`);
-      values.push(value);
-    }
+    const { fields, values } = buildUpdateFields(
+      updates as Record<string, unknown>,
+      ALLOWED_EXPERIMENT_COLUMNS
+    );
     values.push(id);
+    const idx = values.length;
     const setClause = fields.length
       ? `${fields.join(", ")}, updated_at = NOW()`
       : "updated_at = NOW()";

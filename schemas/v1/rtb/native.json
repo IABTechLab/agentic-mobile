@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/rtb/native.json",
+  "title": "Native",
+  "description": "IAB Native Ads API 1.2 request object. Configurable schema that agents can set via tools to define native ad slot parameters.",
+  "type": "object",
+  "$defs": {
+    "NativeAsset": {
+      "type": "object",
+      "description": "A single asset requested in a native ad.",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Unique asset ID within the native request."
+        },
+        "required": {
+          "type": "integer",
+          "enum": [0, 1],
+          "description": "Whether the asset is required. 0=no, 1=yes."
+        },
+        "title": {
+          "type": "object",
+          "description": "Title asset.",
+          "properties": {
+            "len": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Maximum length of the title text."
+            }
+          },
+          "required": ["len"],
+          "additionalProperties": false
+        },
+        "img": {
+          "type": "object",
+          "description": "Image asset.",
+          "properties": {
+            "type": {
+              "type": "integer",
+              "description": "Image asset type. 1=Icon, 3=Main."
+            },
+            "w": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Exact width in pixels."
+            },
+            "h": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Exact height in pixels."
+            },
+            "wmin": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Minimum requested image width in pixels."
+            },
+            "hmin": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Minimum requested image height in pixels."
+            },
+            "mimes": {
+              "type": "array",
+              "items": { "type": "string", "maxLength": 64 },
+              "maxItems": 20,
+              "description": "Supported MIME types for the image."
+            }
+          },
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "description": "Data asset (sponsored, desc, rating, etc.).",
+          "properties": {
+            "type": {
+              "type": "integer",
+              "description": "Data asset type (OpenRTB Native 1.2 Table 7.4)."
+            },
+            "len": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum length of the data value."
+            }
+          },
+          "additionalProperties": false
+        },
+        "video": {
+          "$ref": "video.json",
+          "description": "Video asset for in-feed video native ads."
+        }
+      },
+      "additionalProperties": false
+    },
+    "NativeEventTracker": {
+      "type": "object",
+      "description": "Event tracker request for native ads.",
+      "properties": {
+        "event": {
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "Event to track. 1=impression, 2=viewable-MRC50, 3=viewable-MRC100."
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "enum": [1, 2]
+          },
+          "maxItems": 2,
+          "description": "Tracking methods. 1=image pixel, 2=JavaScript."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "ver": {
+      "type": "string",
+      "maxLength": 8,
+      "default": "1.2",
+      "description": "Native Ads API version. Defaults to 1.2."
+    },
+    "context": {
+      "type": "integer",
+      "enum": [1, 2, 3],
+      "description": "Context in which the ad appears. 1=Content-centric, 2=Social-centric, 3=Product."
+    },
+    "plcmttype": {
+      "type": "integer",
+      "enum": [1, 2, 3, 4],
+      "description": "Placement type. 1=In the feed, 2=Atomic unit, 3=Outside the core, 4=Recommendation widget."
+    },
+    "plcmtcnt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of identical placements in the layout."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "0-based index of this ad within the layout."
+    },
+    "privacy": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Whether the native ad supports a custom privacy/AdChoices link. 0=no, 1=yes."
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/NativeAsset" },
+      "maxItems": 50,
+      "description": "Array of asset objects requested in the native ad."
+    },
+    "eventtrackers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/NativeEventTracker" },
+      "maxItems": 20,
+      "description": "Array of event tracker requests."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Vendor-specific extensions."
+    }
+  },
+  "additionalProperties": false
+}

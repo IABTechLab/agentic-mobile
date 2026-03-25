@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecp.dev/schemas/v1/rtb/banner.json",
+  "title": "Banner",
+  "description": "OpenRTB 2.6 Banner object. Configurable schema that agents can set via tools to define banner ad slot parameters.",
+  "type": "object",
+  "$defs": {
+    "BannerFormat": {
+      "type": "object",
+      "description": "Allowed size/ratio for a banner impression.",
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Width in device-independent pixels."
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Height in device-independent pixels."
+        },
+        "wratio": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Relative width when expressing aspect ratio."
+        },
+        "hratio": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Relative height when expressing aspect ratio."
+        },
+        "wmin": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum width in device-independent pixels for this size."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "format": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/BannerFormat" },
+      "maxItems": 50,
+      "description": "Array of allowed banner sizes/formats."
+    },
+    "w": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Exact width in device-independent pixels."
+    },
+    "h": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Exact height in device-independent pixels."
+    },
+    "btype": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 20,
+      "description": "Blocked banner ad types (OpenRTB Table 5.2)."
+    },
+    "battr": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 50,
+      "description": "Blocked creative attributes (OpenRTB Table 5.3)."
+    },
+    "pos": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3, 4, 5, 6, 7],
+      "description": "Ad position on screen (OpenRTB Table 5.4). 0=Unknown, 1=Above the Fold, 2=Below the Fold, 3=Header, 4=Footer, 5=Sidebar, 6=Full Screen, 7=Deprecated."
+    },
+    "mimes": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 64 },
+      "maxItems": 20,
+      "description": "Supported MIME types, e.g. image/jpeg, image/gif."
+    },
+    "topframe": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Whether the banner is in the top frame (1) or an iframe (0)."
+    },
+    "expdir": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 10,
+      "description": "Allowed expandable directions (OpenRTB Table 5.5)."
+    },
+    "api": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "maxItems": 10,
+      "description": "Supported API frameworks (OpenRTB Table 5.6)."
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Unique identifier for this banner object within the impression."
+    },
+    "vcm": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "Whether the impression requires VAST companion ads. 0=no, 1=yes."
+    },
+    "ext": {
+      "type": "object",
+      "description": "Vendor-specific extensions."
+    }
+  },
+  "additionalProperties": false
+}
