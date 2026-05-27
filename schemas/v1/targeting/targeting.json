@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/targeting/targeting.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/targeting/targeting.json",
   "title": "Targeting",
   "description": "Targeting dimensions for placements, pricing rules, and experiments.",
   "type": "object",

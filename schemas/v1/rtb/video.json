@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/rtb/video.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/rtb/video.json",
   "title": "Video",
   "description": "OpenRTB 2.6 Video object. Configurable schema that agents can set via tools to define video ad slot parameters.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/rtb/regs.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/rtb/regs.json",
   "title": "Regs",
   "description": "Reference schema documenting OpenRTB 2.6 Regulations/privacy signals for bid requests.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/inventory/placement.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/inventory/placement.json",
   "title": "Placement",
   "description": "An ad placement within a mobile app",
   "type": "object",
@@ -49,7 +49,7 @@
       "type": "object",
       "description": "OpenRTB 2.6 impression-level fields (maps to BidRequest.imp[])",
       "properties": {
-        "displaymanager": { "type": "string", "maxLength": 128, "description": "SDK name (e.g. MobileCP)" },
+        "displaymanager": { "type": "string", "maxLength": 128, "description": "SDK name (e.g. Agentic Mobile)" },
         "displaymanagerver": { "type": "string", "maxLength": 32, "description": "SDK version" },
         "secure": { "type": "integer", "enum": [0, 1], "description": "0 = non-secure, 1 = HTTPS required" },
         "bidfloorcur": { "type": "string", "maxLength": 3, "default": "USD", "description": "Currency for bid floor (ISO 4217)" }

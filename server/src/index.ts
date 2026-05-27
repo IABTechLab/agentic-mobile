@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * MobileCP Reference Server
+ * Agentic Mobile Reference Server
  *
- * A reference implementation of the MobileCP protocol using MCP SDK.
+ * A reference implementation of the Agentic Mobile protocol using MCP SDK.
  *
  * Usage:
  *   npx tsx src/index.ts
@@ -11,7 +11,7 @@
  * Or connect via MCP client:
  *   {
  *     "mcpServers": {
- *       "mobilecp": {
+ *       "agentic-mobile": {
  *         "command": "npx",
  *         "args": ["tsx", "path/to/server/src/index.ts"]
  *       }
@@ -41,7 +41,7 @@ const allTools = [...inventoryTools, ...pricingTools, ...reportingTools];
 // Create server instance
 const server = new Server(
   {
-    name: "mobilecp-server",
+    name: "agentic-mobile-server",
     version: "0.1.0",
   },
   {
@@ -93,7 +93,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("MobileCP server running on stdio");
+  console.error("Agentic Mobile server running on stdio");
 }
 
 main().catch((error) => {

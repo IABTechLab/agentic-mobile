@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MobileCP Schema Index",
-  "description": "Registry of published MobileCP schemas by version and area.",
+  "title": "Agentic Mobile Schema Index",
+  "description": "Registry of published Agentic Mobile schemas by version and area.",
   "default_version": "v1",
   "versions": {
     "v1": {

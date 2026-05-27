@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/pricing/experiment.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/pricing/experiment.json",
   "title": "Experiment",
   "description": "An A/B test experiment for pricing optimization",
   "type": "object",

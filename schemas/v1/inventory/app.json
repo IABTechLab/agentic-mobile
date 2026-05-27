@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/inventory/app.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/inventory/app.json",
   "title": "App",
   "description": "A mobile application registered for monetization",
   "type": "object",

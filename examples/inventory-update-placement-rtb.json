@@ -36,7 +36,7 @@
       ],
       "refresh_interval": 30,
       "rtb_config": {
-        "displaymanager": "MobileCP",
+        "displaymanager": "Agentic Mobile",
         "displaymanagerver": "0.1.0",
         "secure": 1,
         "bidfloorcur": "USD",

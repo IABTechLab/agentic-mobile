@@ -1,4 +1,4 @@
--- Core tables for MobileCP Postgres store
+-- Core tables for Agentic Mobile Postgres store
 
 CREATE TABLE IF NOT EXISTS apps (
   id TEXT PRIMARY KEY,

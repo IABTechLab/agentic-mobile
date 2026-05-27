@@ -1,4 +1,4 @@
-# Build MobileCP server for production (HTTP mode)
+# Build Agentic Mobile server for production (HTTP mode)
 FROM node:20-alpine AS base
 WORKDIR /app
 

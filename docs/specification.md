@@ -1,4 +1,4 @@
-# Mobile Context Protocol (MobileCP) Specification
+# Agentic Mobile Specification
 
 **Version:** 1.0.0-draft
 **Status:** Draft for Public Comment
@@ -8,7 +8,7 @@
 
 ## Abstract
 
-The Mobile Context Protocol (MobileCP) is an open standard that enables AI agents to discover, configure, and optimize mobile in-app advertising workflows. MobileCP provides both Model Context Protocol (MCP) and Agent2Agent Protocol (A2A) access methods for maximum interoperability.
+The Agentic Mobile is an open standard that enables AI agents to discover, configure, and optimize mobile in-app advertising workflows. Agentic Mobile provides both Model Context Protocol (MCP) and Agent2Agent Protocol (A2A) access methods for maximum interoperability.
 
 - **MCP integration** enables direct tool calls from AI assistants like Claude
 - **A2A support** facilitates complex workflows requiring multi-agent collaboration
@@ -53,7 +53,7 @@ Mobile in-app advertising presents unique requirements:
 - Complex mediation across multiple ad networks
 - Gradual rollouts tied to app release cycles
 
-MobileCP addresses these with a protocol designed specifically for mobile.
+Agentic Mobile addresses these with a protocol designed specifically for mobile.
 
 ### 1.2 Scope
 
@@ -100,7 +100,7 @@ A conforming implementation:
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                       MobileCP v1                            │
+│                       Agentic Mobile v1                            │
 ├──────────────────────────────────────────────────────────────┤
 │                                                              │
 │  ACCESS METHODS                                              │
@@ -132,7 +132,7 @@ A conforming implementation:
 
 ## 5. Protocol Access Methods
 
-MobileCP supports multiple access methods for different use cases.
+Agentic Mobile supports multiple access methods for different use cases.
 
 ### 5.1 MCP Integration
 
@@ -174,7 +174,7 @@ Servers MUST expose an Agent Card at `/.well-known/agent.json`:
 
 ```json
 {
-  "name": "MobileCP Server",
+  "name": "Agentic Mobile Server",
   "version": "1.0.0",
   "url": "https://server.example.com",
   "protocols": ["mcp", "a2a"],
@@ -244,7 +244,7 @@ All implementations MUST support HTTPS with TLS 1.2 or higher.
 
 ### 6.2 Message Format
 
-MobileCP uses JSON-RPC 2.0.
+Agentic Mobile uses JSON-RPC 2.0.
 
 **Request:**
 ```json
@@ -595,7 +595,7 @@ interface Breakdown {
 
 ### 7.4 OpenRTB 2.6 Schema Objects
 
-MobileCP provides OpenRTB 2.6 compatible schemas in `schemas/v1/rtb/` for interoperability with the RTB ecosystem.
+Agentic Mobile provides OpenRTB 2.6 compatible schemas in `schemas/v1/rtb/` for interoperability with the RTB ecosystem.
 
 #### Schema Categories
 
@@ -606,7 +606,7 @@ MobileCP provides OpenRTB 2.6 compatible schemas in `schemas/v1/rtb/` for intero
 
 #### Enum Boundary
 
-MobileCP domain fields use string enums and booleans (e.g., `status: "ACTIVE"`, `private_auction: true`). OpenRTB fields within `rtb_config` and `schemas/v1/rtb/` use OpenRTB integer conventions (`secure: 1`, `skip: 0`).
+Agentic Mobile domain fields use string enums and booleans (e.g., `status: "ACTIVE"`, `private_auction: true`). OpenRTB fields within `rtb_config` and `schemas/v1/rtb/` use OpenRTB integer conventions (`secure: 1`, `skip: 0`).
 
 #### Format-Specific Tools
 

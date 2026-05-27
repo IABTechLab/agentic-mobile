@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/rtb/banner.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/rtb/banner.json",
   "title": "Banner",
   "description": "OpenRTB 2.6 Banner object. Configurable schema that agents can set via tools to define banner ad slot parameters.",
   "type": "object",

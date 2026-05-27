@@ -3,7 +3,7 @@ import type { Store } from "./types.js";
 
 let resolvedStore: Store = memoryStore;
 
-if (process.env.MOBILECP_STORE?.toLowerCase() === "postgres") {
+if (process.env.AGENTIC_MOBILE_STORE?.toLowerCase() === "postgres") {
   const module = await import("./postgres.js");
   resolvedStore = module.store;
 }

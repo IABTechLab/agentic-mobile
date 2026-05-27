@@ -1,10 +1,10 @@
 # MCP Protocol Guide
 
-MobileCP is built on the Model Context Protocol (MCP) for direct AI assistant integration. This guide covers MCP setup and usage.
+Agentic Mobile is built on the Model Context Protocol (MCP) for direct AI assistant integration. This guide covers MCP setup and usage.
 
 ## Overview
 
-MCP enables AI assistants like Claude to directly interact with MobileCP servers through tool calls. This is ideal for:
+MCP enables AI assistants like Claude to directly interact with Agentic Mobile servers through tool calls. This is ideal for:
 
 - **Single-agent operations**: Direct tool invocation
 - **Interactive workflows**: Human-in-the-loop with AI assistance
@@ -29,11 +29,11 @@ Add to your `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "mobilecp": {
+    "agentic-mobile": {
       "command": "npx",
-      "args": ["tsx", "/path/to/mobilecp/server/src/index.ts"],
+      "args": ["tsx", "/path/to/agentic-mobile/server/src/index.ts"],
       "env": {
-        "MOBILECP_API_KEY": "your-api-key"
+        "AGENTIC_MOBILE_API_KEY": "your-api-key"
       }
     }
   }
@@ -47,7 +47,7 @@ For HTTP-based MCP access:
 ```json
 {
   "mcpServers": {
-    "mobilecp": {
+    "agentic-mobile": {
       "url": "https://your-server.com/mcp",
       "headers": {
         "Authorization": "Bearer your-token"

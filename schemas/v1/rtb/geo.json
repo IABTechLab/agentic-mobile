@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/rtb/geo.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/rtb/geo.json",
   "title": "Geo",
   "description": "Reference schema documenting OpenRTB 2.6 Geo object for bid requests.",
   "type": "object",

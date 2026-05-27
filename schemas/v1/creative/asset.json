@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/creative/asset.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/creative/asset.json",
   "title": "CreativeAsset",
   "description": "Metadata for a creative asset eligible for mobile placements.",
   "type": "object",

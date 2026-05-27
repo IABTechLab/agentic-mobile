@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-MobileCP (Mobile Context Protocol) is an open standard for AI agents to orchestrate mobile in-app advertising workflows. It provides standardized interfaces for programmatic communication between intelligent agents and mobile advertising platforms.
+Agentic Mobile is an open standard for AI agents to orchestrate mobile in-app advertising workflows. It provides standardized interfaces for programmatic communication between intelligent agents and mobile advertising platforms.
 
 **Multi-Protocol Support:**
 - **MCP** (Model Context Protocol) - Direct AI assistant integration via stdio or HTTP
@@ -80,7 +80,7 @@ server/src/
 
 ### Protocol Organization
 
-MobileCP v1 implements three supply-side protocols:
+Agentic Mobile v1 implements three supply-side protocols:
 
 1. **Inventory Protocol** - Apps, placements, network configs, SDK settings
 2. **Pricing Protocol** - Floor rules, PMP deals, blocklists, A/B experiments

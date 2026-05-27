@@ -57,7 +57,7 @@ const placements: Map<string, Placement> = new Map([
       ],
       refresh_interval: 30,
       rtb_config: {
-        displaymanager: "MobileCP",
+        displaymanager: "Agentic Mobile",
         displaymanagerver: "0.1.0",
         secure: 1,
         bidfloorcur: "USD",
@@ -84,7 +84,7 @@ const placements: Map<string, Placement> = new Map([
         { adapter: "inmobi", enabled: true, network_placement_id: "inm_plc_456" },
       ],
       rtb_config: {
-        displaymanager: "MobileCP",
+        displaymanager: "Agentic Mobile",
         displaymanagerver: "0.1.0",
         secure: 1,
       },

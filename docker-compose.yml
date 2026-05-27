@@ -3,9 +3,9 @@ services:
   db:
     image: postgres:15-alpine
     environment:
-      POSTGRES_DB: mobilecp
-      POSTGRES_USER: mobilecp
-      POSTGRES_PASSWORD: mobilecp
+      POSTGRES_DB: agentic_mobile
+      POSTGRES_USER: agentic_mobile
+      POSTGRES_PASSWORD: agentic_mobile
     ports:
       - "5432:5432"
     volumes:
@@ -16,8 +16,8 @@ services:
     depends_on:
       - db
     environment:
-      DATABASE_URL: postgresql://mobilecp:mobilecp@db:5432/mobilecp
-      MOBILECP_STORE: postgres
+      DATABASE_URL: postgresql://agentic_mobile:agentic_mobile@db:5432/agentic_mobile
+      AGENTIC_MOBILE_STORE: postgres
       PORT: 3000
       HOST: 0.0.0.0
     ports:

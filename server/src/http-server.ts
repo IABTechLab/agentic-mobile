@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * MobileCP HTTP Server
+ * Agentic Mobile HTTP Server
  *
  * Serves both MCP and A2A protocols over HTTP.
  *
@@ -244,7 +244,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
 const server = createServer(handleRequest);
 
 server.listen(PORT, () => {
-  console.log(`MobileCP server running at http://${HOST}:${PORT}`);
+  console.log(`Agentic Mobile server running at http://${HOST}:${PORT}`);
   console.log(`  Agent Card: http://${HOST}:${PORT}/.well-known/agent.json`);
   console.log(`  MCP endpoint: http://${HOST}:${PORT}/mcp`);
   console.log(`  A2A endpoint: http://${HOST}:${PORT}/a2a`);

@@ -5,7 +5,7 @@
  * All interfaces use consistent "Rtb" prefix and named type aliases
  * for OpenRTB integer conventions.
  *
- * Enum boundary: MobileCP domain fields use string enums/booleans;
+ * Enum boundary: Agentic Mobile domain fields use string enums/booleans;
  * RTB fields within rtb_config and schemas/v1/rtb/ use OpenRTB integer conventions (0/1 flags).
  */
 
@@ -242,7 +242,7 @@ export interface RtbPublisher {
 }
 
 // ============================================================================
-// RTB Config types (stored on MobileCP entities)
+// RTB Config types (stored on Agentic Mobile entities)
 // ============================================================================
 
 export interface PlacementRtbConfig {
