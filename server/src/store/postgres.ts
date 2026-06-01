@@ -5,7 +5,8 @@ import type { Store } from "./types.js";
 
 const pool = new Pool({
   connectionString:
-    process.env.DATABASE_URL || "postgresql://agentic_mobile:agentic_mobile@localhost:5432/agentic_mobile",
+    process.env.DATABASE_URL ||
+    "postgresql://agentic_mobile:agentic_mobile@localhost:5432/agentic_mobile",
 });
 
 function generateId(prefix: string): string {
