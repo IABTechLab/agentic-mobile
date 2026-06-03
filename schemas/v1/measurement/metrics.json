@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/measurement/metrics.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/measurement/metrics.json",
   "title": "MeasurementMetrics",
   "description": "Mobile-specific measurement payloads for reporting.",
   "type": "object",

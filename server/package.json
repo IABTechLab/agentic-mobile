@@ -1,7 +1,7 @@
 {
-  "name": "@mobilecp/server",
+  "name": "@agentic-mobile/server",
   "version": "0.1.0",
-  "description": "MobileCP reference server implementation",
+  "description": "Agentic Mobile reference server implementation",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -19,7 +19,7 @@
     "db:seed": "tsx scripts/seed-demo.ts"
   },
   "keywords": [
-    "mobilecp",
+    "agentic-mobile",
     "mcp",
     "a2a",
     "mobile-advertising",
@@ -27,7 +27,7 @@
     "mediation",
     "agent-to-agent"
   ],
-  "author": "MobileCP Contributors",
+  "author": "Agentic Mobile Contributors",
   "license": "Apache-2.0",
   "engines": {
     "node": ">=18.0.0"

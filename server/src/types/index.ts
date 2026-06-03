@@ -1,5 +1,5 @@
 /**
- * MobileCP Type Definitions
+ * Agentic Mobile Type Definitions
  * Auto-generated from JSON schemas in /schemas/v1/
  */
 

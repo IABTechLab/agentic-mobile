@@ -1,6 +1,6 @@
 # A2A Protocol Guide
 
-MobileCP supports both Model Context Protocol (MCP) and Agent2Agent Protocol (A2A) for maximum interoperability. This guide covers A2A integration.
+Agentic Mobile supports both Model Context Protocol (MCP) and Agent2Agent Protocol (A2A) for maximum interoperability. This guide covers A2A integration.
 
 ## Overview
 
@@ -23,11 +23,11 @@ The A2A protocol enables agent-to-agent communication for complex workflows requ
 
 ## Agent Card
 
-MobileCP servers expose an Agent Card at `/.well-known/agent.json`:
+Agentic Mobile servers expose an Agent Card at `/.well-known/agent.json`:
 
 ```json
 {
-  "name": "MobileCP Server",
+  "name": "Agentic Mobile Server",
   "version": "1.0.0",
   "description": "Mobile in-app advertising management",
   "url": "https://your-server.com",
@@ -69,7 +69,7 @@ MobileCP servers expose an Agent Card at `/.well-known/agent.json`:
 
 ```typescript
 // Fetch agent capabilities
-const response = await fetch('https://mobilecp.example.com/.well-known/agent.json');
+const response = await fetch('https://agentic-mobile.example.com/.well-known/agent.json');
 const agentCard = await response.json();
 
 // List available skills

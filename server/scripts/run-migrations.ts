@@ -7,7 +7,7 @@ import path from "node:path";
 import { Pool } from "pg";
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL || "postgresql://mobilecp:mobilecp@localhost:5432/mobilecp",
+  connectionString: process.env.DATABASE_URL || "postgresql://agentic_mobile:agentic_mobile@localhost:5432/agentic_mobile",
 });
 
 async function main() {

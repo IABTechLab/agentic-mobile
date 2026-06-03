@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/rtb/device.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/rtb/device.json",
   "title": "Device",
   "description": "Reference schema documenting OpenRTB 2.6 Device object structure for bid requests. Not directly configurable via tools.",
   "type": "object",

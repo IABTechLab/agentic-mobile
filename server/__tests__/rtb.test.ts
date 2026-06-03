@@ -97,14 +97,14 @@ describe("RTB integration tests", () => {
     it("sets impression-level RTB fields", async () => {
       await inventoryHandlers["inventory/update_placement_rtb"]({
         placement_id: bannerId,
-        displaymanager: "MobileCP",
+        displaymanager: "Agentic Mobile",
         displaymanagerver: "1.0.0",
         secure: 1,
         bidfloorcur: "EUR",
       });
 
       const fetched = await store.getPlacement(bannerId);
-      expect(fetched?.rtb_config?.displaymanager).toBe("MobileCP");
+      expect(fetched?.rtb_config?.displaymanager).toBe("Agentic Mobile");
       expect(fetched?.rtb_config?.secure).toBe(1);
       expect(fetched?.rtb_config?.bidfloorcur).toBe("EUR");
     });
@@ -201,7 +201,7 @@ describe("RTB integration tests", () => {
       // Set initial rtb_config
       await inventoryHandlers["inventory/update_placement_rtb"]({
         placement_id: bannerId,
-        displaymanager: "MobileCP",
+        displaymanager: "Agentic Mobile",
         secure: 1,
       });
 
@@ -212,7 +212,7 @@ describe("RTB integration tests", () => {
       });
 
       const fetched = await store.getPlacement(bannerId);
-      expect(fetched?.rtb_config?.displaymanager).toBe("MobileCP");
+      expect(fetched?.rtb_config?.displaymanager).toBe("Agentic Mobile");
       expect(fetched?.rtb_config?.secure).toBe(1);
       expect(fetched?.rtb_config?.bidfloorcur).toBe("EUR");
     });

@@ -1,10 +1,10 @@
-# MobileCP Reference Server
+# Agentic Mobile Reference Server
 
-A reference implementation of the MobileCP protocol server supporting both MCP and A2A protocols.
+A reference implementation of the Agentic Mobile protocol server supporting both MCP and A2A protocols.
 
 ## Overview
 
-This server demonstrates how to implement MobileCP protocols:
+This server demonstrates how to implement Agentic Mobile protocols:
 
 - **Inventory Protocol**: App and placement management
 - **Pricing Protocol**: Rules, deals, blocklists, experiments
@@ -58,8 +58,8 @@ npm start:http  # HTTP mode
 ### Postgres Mode
 
 ```bash
-export MOBILECP_STORE=postgres
-export DATABASE_URL=postgresql://mobilecp:mobilecp@localhost:5432/mobilecp
+export AGENTIC_MOBILE_STORE=postgres
+export DATABASE_URL=postgresql://agentic_mobile:agentic_mobile@localhost:5432/agentic_mobile
 npm run db:migrate
 npm run db:seed
 npm run dev:http
@@ -106,7 +106,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 
 const server = new Server({
-  name: "my-mobilecp-server",
+  name: "my-agentic-mobile-server",
   version: "1.0.0",
 }, {
   capabilities: {

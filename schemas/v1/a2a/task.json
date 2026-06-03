@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/a2a/task.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/a2a/task.json",
   "title": "Task",
   "description": "A2A Task object representing a unit of work",
   "type": "object",

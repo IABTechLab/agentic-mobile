@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/pricing/blocklist.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/pricing/blocklist.json",
   "title": "Blocklist",
   "description": "A list of blocked categories, domains, or apps",
   "type": "object",

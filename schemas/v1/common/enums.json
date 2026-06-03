@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/common/enums.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/common/enums.json",
   "title": "CommonEnums",
-  "description": "Shared enumerations for MobileCP payloads.",
+  "description": "Shared enumerations for Agentic Mobile payloads.",
   "type": "object",
   "properties": {
     "status": {

@@ -8,7 +8,7 @@ export interface ToolCallParams {
   arguments?: unknown;
 }
 
-export class MobileCPClient {
+export class AgenticMobileClient {
   private readonly baseUrl: string;
   private readonly apiKey?: string;
 

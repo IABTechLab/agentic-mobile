@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/inventory/network-config.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/inventory/network-config.json",
   "title": "NetworkConfig",
   "description": "Ad network configuration for an app",
   "type": "object",

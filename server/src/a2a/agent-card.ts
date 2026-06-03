@@ -34,9 +34,9 @@ export function generateAgentCard(baseUrl: string): AgentCard {
   const allTools = [...inventoryTools, ...pricingTools, ...reportingTools];
 
   return {
-    name: "MobileCP Server",
+    name: "Agentic Mobile Server",
     version: "1.0.0",
-    description: "Mobile in-app advertising management via MobileCP protocol",
+    description: "Mobile in-app advertising management via Agentic Mobile protocol",
     url: baseUrl,
     protocols: ["mcp", "a2a"],
     capabilities: {

@@ -1,6 +1,6 @@
 # Error Handling Patterns
 
-MobileCP responses should prefer discriminated unions to make error parsing reliable for agents.
+Agentic Mobile responses should prefer discriminated unions to make error parsing reliable for agents.
 
 - **Success envelope**: `{ "ok": true, "data": { ... } }`
 - **Error envelope**: `{ "ok": false, "error": { "code": "NOT_FOUND", "message": "Placement not found", "details": { ... } } }`

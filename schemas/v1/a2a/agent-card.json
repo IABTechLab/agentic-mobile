@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/a2a/agent-card.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/a2a/agent-card.json",
   "title": "AgentCard",
   "description": "A2A Agent Card for capability discovery",
   "type": "object",
@@ -9,7 +9,7 @@
     "name": {
       "type": "string",
       "description": "Human-readable agent name",
-      "examples": ["MobileCP Server"]
+      "examples": ["Agentic Mobile Server"]
     },
     "version": {
       "type": "string",

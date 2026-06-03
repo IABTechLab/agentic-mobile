@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/rtb/pmp.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/rtb/pmp.json",
   "title": "PMP",
-  "description": "Reference schema documenting OpenRTB 2.6 Private Marketplace object. PMP deals here are NOT MobileCP Deal entities \u2014 they use OpenRTB-specific fields.",
+  "description": "Reference schema documenting OpenRTB 2.6 Private Marketplace object. PMP deals here are NOT Agentic Mobile Deal entities \u2014 they use OpenRTB-specific fields.",
   "type": "object",
   "$defs": {
     "RtbDeal": {

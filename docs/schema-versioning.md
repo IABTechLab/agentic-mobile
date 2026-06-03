@@ -1,6 +1,6 @@
 # Schema Versioning
 
-MobileCP schemas are versioned under `schemas/{version}` and indexed in `schemas/index.json`.
+Agentic Mobile schemas are versioned under `schemas/{version}` and indexed in `schemas/index.json`.
 
 ## Compatibility Table
 

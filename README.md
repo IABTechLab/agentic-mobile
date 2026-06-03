@@ -1,4 +1,4 @@
-# Mobile Context Protocol (MobileCP)
+# Agentic Mobile
 
 An open standard for AI agents to orchestrate mobile in-app advertising workflows.
 
@@ -7,14 +7,14 @@ An open standard for AI agents to orchestrate mobile in-app advertising workflow
 
 ## Overview
 
-MobileCP enables AI agents to discover, configure, and optimize mobile advertising supply and demand. Built for the agentic era, it provides standardized interfaces for programmatic communication between intelligent agents and mobile advertising platforms.
+Agentic Mobile enables AI agents to discover, configure, and optimize mobile advertising supply and demand. Built for the agentic era, it provides standardized interfaces for programmatic communication between intelligent agents and mobile advertising platforms.
 
 **Multi-Protocol Support:**
 - **MCP** (Model Context Protocol) - Direct AI assistant integration via stdio or HTTP
 - **A2A** (Agent2Agent Protocol) - Agent-to-agent workflows with task management
 - **REST API** - Traditional integrations (planned)
 
-### Why MobileCP?
+### Why Agentic Mobile?
 
 Mobile in-app advertising has unique requirements:
 
@@ -24,13 +24,13 @@ Mobile in-app advertising has unique requirements:
 - **Complex mediation** across multiple ad networks
 - **Gradual rollouts** tied to app release cycles
 
-MobileCP addresses these with a protocol designed specifically for mobile.
+Agentic Mobile addresses these with a protocol designed specifically for mobile.
 
 ## Protocol Structure
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                       MobileCP v1                            │
+│                       Agentic Mobile v1                            │
 ├──────────────────────────────────────────────────────────────┤
 │                                                              │
 │  ACCESS METHODS                                              │
@@ -133,9 +133,9 @@ Add to your `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "mobilecp": {
+    "agentic-mobile": {
       "command": "npx",
-      "args": ["tsx", "path/to/mobilecp/server/src/index.ts"]
+      "args": ["tsx", "path/to/agentic-mobile/server/src/index.ts"]
     }
   }
 }
@@ -163,10 +163,10 @@ cd client && npm install && npm run build && npm link
 
 ```typescript
 // If using npm link or local path
-import { MobileCPClient } from '@mobilecp/client';
-// Or use relative import: import { MobileCPClient } from './path/to/client/dist/index.js';
+import { AgenticMobileClient } from '@agentic-mobile/client';
+// Or use relative import: import { AgenticMobileClient } from './path/to/client/dist/index.js';
 
-const client = new MobileCPClient({
+const client = new AgenticMobileClient({
   baseUrl: 'http://localhost:3000',
 });
 
@@ -256,9 +256,9 @@ A TypeScript reference implementation is available:
 
 | Protocol | Relationship |
 |----------|--------------|
-| [MCP](https://modelcontextprotocol.io) | Foundation - MobileCP implements MCP tool primitives |
-| [A2A](https://a2a-protocol.org) | Foundation - MobileCP supports A2A task-based workflows |
-| [OpenRTB](https://iabtechlab.com/standards/openrtb/) | Integration - MobileCP orchestrates OpenRTB auctions |
+| [MCP](https://modelcontextprotocol.io) | Foundation - Agentic Mobile implements MCP tool primitives |
+| [A2A](https://a2a-protocol.org) | Foundation - Agentic Mobile supports A2A task-based workflows |
+| [OpenRTB](https://iabtechlab.com/standards/openrtb/) | Integration - Agentic Mobile orchestrates OpenRTB auctions |
 
 ## Contributing
 
@@ -266,7 +266,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 
 ### Working Group
 
-MobileCP is developed by the Mobile Context Protocol Working Group under IAB Tech Lab. To participate:
+Agentic Mobile is developed by the Agentic Mobile Working Group under IAB Tech Lab. To participate:
 
 1. Open an issue or pull request on this repository
 2. Join the discussion in GitHub Discussions (coming soon)
@@ -279,6 +279,6 @@ This specification is licensed under [Apache License 2.0](LICENSE).
 
 Developed with contributions from:
 
-- IAB Tech Lab Mobile Context Protocol Working Group
+- IAB Tech Lab Agentic Mobile Working Group
 - Model Context Protocol community
 - Industry reviewers and implementers

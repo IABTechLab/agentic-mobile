@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/rtb/native.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/rtb/native.json",
   "title": "Native",
   "description": "IAB Native Ads API 1.2 request object. Configurable schema that agents can set via tools to define native ad slot parameters.",
   "type": "object",

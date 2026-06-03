@@ -1,6 +1,6 @@
-# MobileCP Implementation Checklist
+# Agentic Mobile Implementation Checklist
 
-Ordered backlog grouped by topic, blending ADCP parity items with MobileCP-specific differentiators.
+Ordered backlog grouped by topic, blending ADCP parity items with Agentic Mobile-specific differentiators.
 
 ## Schemas (do first)
 - [ ] Add schema versioning notes and compat table per release.
@@ -13,7 +13,7 @@ Ordered backlog grouped by topic, blending ADCP parity items with MobileCP-speci
 ## Infrastructure
 - [ ] Add Postgres-backed storage option with migration + seed scripts.
 - [ ] Provide Dockerfile and docker-compose for local Postgres + server.
-- [ ] Publish an npm client SDK (`@mobilecp/client`) with versioning strategy.
+- [ ] Publish an npm client SDK (`@agentic-mobile/client`) with versioning strategy.
 - [ ] Add OpenAPI spec for HTTP endpoints and align method names with MCP tools.
 - [ ] Stand up an agent registry (discovery endpoints + storage).
 - [ ] Set up CI publish pipeline for the SDK (lint/test/build before publish).

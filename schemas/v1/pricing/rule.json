@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mobilecp.dev/schemas/v1/pricing/rule.json",
+  "$id": "https://agentic-mobile.dev/schemas/v1/pricing/rule.json",
   "title": "Rule",
   "description": "A pricing rule that defines floor prices, network selection, and targeting",
   "type": "object",
